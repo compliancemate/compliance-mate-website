@@ -1,9 +1,8 @@
 import { licenseBase, licenseCategories } from './licenseData';
-import ConsentToEstablish from '../pages/services/licensing/ConsentToEstablish';
-import ConsentToOperate from '../pages/services/licensing/ConsentToOperate';
-import HazardousWasteAuthorization from '../pages/services/licensing/HazardousWasteAuthorization';
-import BiomedicalWasteAuthorization from '../pages/services/licensing/BiomedicalWasteAuthorization';
-import HazardousWasteImportAuthorization from '../pages/services/licensing/HazardousWasteImportAuthorization';
+import ConsentToEstablish from '../Pages/Services/licensing/ConsentToEstablish';
+import ConsentToOperate from '../Pages/Services/licensing/ConsentToOperate';
+import HazardousWasteAuthorization from '../Pages/Services/licensing/HazardousWasteAuthorization';
+import BiomedicalWasteAuthorization from '../Pages/Services/licensing/BiomedicalWasteAuthorization';import HazardousWasteImportAuthorization from '../pages/services/licensing/HazardousWasteImportAuthorization';
 import ExtendedProducerResponsibility from '../pages/services/licensing/ExtendedProducerResponsibility';
 import CompulsoryRegistrationScheme from '../pages/services/licensing/CompulsoryRegistrationScheme';
 import IndianStandardsInstitute from '../pages/services/licensing/IndianStandardsInstitute';
