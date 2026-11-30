@@ -1,10 +1,10 @@
 import { FaInstagram,FaYoutube,FaFacebookF,FaLinkedinIn,FaTwitter,FaGoogle,FaWhatsapp,FaPhoneAlt,FaEnvelope,FaMapMarkerAlt } from 'react-icons/fa';
 import { Leaf,ArrowRight,ArrowUp } from 'lucide-react';
-const PHONE='8796711794', EMAIL='info@compliancemate.co.in';
+const PHONE='9773870268', EMAIL='info@compliancemate.co.in';
 const ADDRESS='H 161, Office, BSI Business Park, 09, Sector 63 Rd, H Block, Sector 63, Noida, Uttar Pradesh 201301';
 const MAP_URL='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ADDRESS);
 const WHATSAPP_URL=`https://wa.me/91${PHONE}?text=`+encodeURIComponent('Hello Compliance Mate, I would like to enquire about your services.');
-const SOCIAL_URLS={instagram:'',youtube:'',facebook:'',linkedin:'',twitter:''};
+const SOCIAL_URLS={instagram:'https://www.instagram.com/compliancemate.co.in/?hl=en',youtube:'',facebook:'https://www.facebook.com/profile.php?id=61596865203828',linkedin:'www.linkedin.com/in/compliance-mate-408449452',twitter:' https://x.com/Compliancemate_'};
 const socials=[['Instagram',FaInstagram,SOCIAL_URLS.instagram],['YouTube',FaYoutube,SOCIAL_URLS.youtube],['Facebook',FaFacebookF,SOCIAL_URLS.facebook],['LinkedIn',FaLinkedinIn,SOCIAL_URLS.linkedin],['X',FaTwitter,SOCIAL_URLS.twitter],['Google Maps',FaGoogle,MAP_URL],['WhatsApp',FaWhatsapp,WHATSAPP_URL]];
 const quick=[['Home','/#home'],['About Us','/about'],['Services','/#services'],['Industries','/industries'],['Blogs','/blogs'],['Contact Us','/contact']];
 const services=[['CBG & Biogas Plant Setup','/services/biogas'],['Licensing & Certification','/services/licensing-certification'],['EPR Compliance','/services/licensing-certification/extended-producer-responsibility'],['DPR & Feasibility Reports','/services/dpr-feasibility'],['Recycling Plant Consultancy','/services/recycling-consultancy'],['Bank Loan Assistance','/services/bank-loan-assistance']];

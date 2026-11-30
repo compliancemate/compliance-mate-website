@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, MessageCircleMore, MessageSquareText, Phone, Shield
 // Add your deployed Google Apps Script Web App URL ending in /exec here.
 // A normal Google Sheets sharing URL will NOT receive submissions.
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || "";
-const CONTACT_PHONE = "8796711794";
+const CONTACT_PHONE = "9773870268";
 const EMPTY_VALUES = {
     name: "",
     phone: "",

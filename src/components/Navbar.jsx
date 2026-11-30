@@ -6,8 +6,10 @@ const links = [
 ];
 const menus = {
   services: [ ['CBG & Biogas Plant Setup','/services/biogas',Leaf], ['Licensing & Certification','/services/licensing-certification',ShieldCheck], ['EPR Compliance','/services/licensing-certification/extended-producer-responsibility',FileText], ['DPR & Project Feasibility','/services/dpr-feasibility',FileText], ['All Services','/#services',ArrowUpRight] ],
-  blogs: [ ['All Blogs','/blogs',BookOpen], ['Biogas','/blogs/biogas',Leaf], ['License & Certification','/blogs/licensing-certification',ShieldCheck] ],
+  blogs: [ ['All Blogs','/blogs',BookOpen], ['Biogas','/blogs/biogas',Leaf], ['License & Certification','/blogs/licensing-certification',ShieldCheck],  ['Lithium', '/blogs/lithium', FileText],
+ ],
 };
+
 export default function Navbar({logoSrc, currentPath = '/', currentAnchor = ''}) {
   const [open,setOpen]=useState(null); const [mobile,setMobile]=useState(false); const root=useRef(null); const id=useId();
   const close=()=>{setOpen(null);setMobile(false)};
@@ -20,6 +22,7 @@ export default function Navbar({logoSrc, currentPath = '/', currentAnchor = ''})
     <div className="h-[3px] bg-gradient-to-r from-primary-blue via-teal-500 to-primary-green"/>
     <div className="mx-auto flex h-[64px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
       <a href="/#home" onClick={close} aria-label="Compliance Mate home" className="flex h-[54px] w-[132px] shrink-0 items-center overflow-hidden sm:w-[160px]">{logoSrc?<img src={logoSrc} alt="Compliance Mate" width="160" height="54" className="block h-full w-full object-contain object-left"/>:<span className="font-extrabold text-dark-blue">Compliance Mate</span>}</a>
+      {/* <a href="/blogs/lithium-ion-manufacturing-master-blueprint" className="hidden items-center gap-2 rounded-lg bg-gradient-to-r from-primary-blue to-[#087a80] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:shadow-md sm:flex">  Read Lithium Manufacturing Blog <ArrowUpRight size={16}/></a> */}
       <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">{links.map(([name,href,kind])=><div key={name} className="relative flex items-center" onMouseEnter={()=>{if(kind)setOpen(kind);else setOpen(null)}} onMouseLeave={()=>setOpen(null)}><a href={href} className={itemClass(href)} aria-current={active(href)?'page':undefined} onClick={close}>{name}</a>{kind&&<><button type="button" aria-label={`Toggle ${name} menu`} aria-expanded={open===kind} onClick={()=>setOpen(kind)} className="grid size-8 place-items-center rounded-md text-dark-blue hover:bg-blue-50"><ChevronDown size={15} className={`transition-transform ${open===kind?'rotate-180':''}`}/></button>{open===kind&&<div className="absolute left-0 top-full w-[300px] pt-2"><div className="rounded-xl border border-slate-200 bg-white shadow-xl motion-safe:animate-fade-in">{panel(kind)}</div></div>}</>}</div>)}</nav>
       <div className="flex shrink-0 items-center gap-2"><a href="/contact" onClick={close} className="hidden items-center gap-2 rounded-lg bg-gradient-to-r from-primary-blue to-[#087a80] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:shadow-md sm:flex">Get Consultation <ArrowUpRight size={16}/></a><button type="button" onClick={()=>{setMobile(v=>!v);setOpen(null)}} aria-label={mobile?'Close navigation':'Open navigation'} aria-expanded={mobile} aria-controls={id} className="grid size-10 place-items-center rounded-lg border border-slate-200 text-dark-blue xl:hidden">{mobile?<X size={22}/>:<Menu size={22}/>}</button></div>
     </div>

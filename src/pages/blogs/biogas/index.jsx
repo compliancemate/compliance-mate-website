@@ -1,2 +1,9 @@
+
 import BlogIndex from '../BlogIndex';
-export default function BiogasBlogs(){return <BlogIndex category="biogas"/>}
+
+export default function BiogasBlogs() {
+  return <BlogIndex category="biogas" />;
+}
+
+
+
