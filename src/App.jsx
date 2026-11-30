@@ -8,27 +8,28 @@ import IntroLoader from './components/IntroLoader';
 import Footer from './components/Footer';
 
 // Main pages
-import Home from './Pages/Home';
-import About from './Pages/About';
-import Industries from './Pages/Industries';
-import Contact from './Pages/Contact';
+import Home from './pages/Home';
+import About from './pages/About';
+import Industries from './pages/Industries';
+import Contact from './pages/Contact';
 
 // Blog pages
-import BlogIndex from './Pages/Blogs/BlogIndex';
-import BiogasBlogs from './Pages/Blogs/biogas';
-import LicensingBlogs from './Pages/Blogs/licensing-certification';
-import LithiumBlogs from './Pages/Blogs/Lithium';
+import BlogIndex from './pages/blogs/BlogIndex';
+import BiogasBlogs from './pages/blogs/biogas';
+import LicensingBlogs from './pages/blogs/licensing-certification';
+import LithiumBlogs from './pages/blogs/Lithium';
 
 // Services
-import Biogas from './Pages/Services/Biogas';
-import LicensingCertification from './Pages/Services/LicensingCertification';
-import DprFeasibility from './Pages/Services/DprFeasibility';
-import RecyclingConsultancy from './Pages/Services/RecyclingConsultancy';
-import BankLoanAssistance from './Pages/Services/BankLoanAssistance';
+import Biogas from './pages/services/Biogas';
+import LicensingCertification from './pages/services/LicensingCertification';
+import DprFeasibility from './pages/services/DprFeasibility';
+import RecyclingConsultancy from './pages/services/RecyclingConsultancy';
+import BankLoanAssistance from './pages/services/BankLoanAssistance';
 
 // Blog data and routes
 import { licenseRoutes } from './data/licenseRoutes';
 import { blogs } from './data/blogData';
+
 
 const description='Environmental licensing, EPR compliance, compressed biogas plant setup, bankable DPRs and sustainable industrial project consultancy.';
 export const routes = {

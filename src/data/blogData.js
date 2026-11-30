@@ -2,21 +2,16 @@
 import { licensingBlogs } from './licensingBlogs.js';
 
 // Biogas articles
-
-import Loan from '../Pages/Blogs/biogas/compressed-biogas-plant-bank-loan-assistance.jsx';
-import Machinery from '../Pages/Blogs/biogas/compressed-biogas-plant-machinery-setup.jsx';
-import Feasibility from '../Pages/Blogs/biogas/compressed-biogas-project-planning-and-feasibility.jsx';
-import Subsidies from '../Pages/Blogs/biogas/compressed-biogas-subsidies-and-incentives.jsx';
-
+import Loan from '../pages/blogs/biogas/compressed-biogas-plant-bank-loan-assistance.jsx';
+import Machinery from '../pages/blogs/biogas/compressed-biogas-plant-machinery-setup.jsx';
+import Feasibility from '../pages/blogs/biogas/compressed-biogas-project-planning-and-feasibility.jsx';
+import Subsidies from '../pages/blogs/biogas/compressed-biogas-subsidies-and-incentives.jsx';
 
 // Lithium articles
+import LithiumManufacturingBlueprint from '../pages/blogs/Lithium/lithium-ion-manufacturing-master-blueprint.jsx';
+import LithiumComplianceCertification from '../pages/blogs/Lithium/lithium-ion-battery-compliance-certification.jsx';
+import LithiumBatteryMarketAnalysis from '../pages/blogs/Lithium/lithium-battery-market-analysis.jsx';
 
-
-import LithiumManufacturingBlueprint from '../Pages/Blogs/Lithium/lithium-ion-manufacturing-master-blueprint.jsx';
-
-import LithiumComplianceCertification from '../Pages/Blogs/Lithium/lithium-ion-battery-compliance-certification.jsx';
-
-import LithiumBatteryMarketAnalysis from '../Pages/Blogs/Lithium/lithium-battery-market-analysis.jsx';
 
 
 export const categories = [
