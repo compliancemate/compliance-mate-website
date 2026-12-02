@@ -14,7 +14,7 @@ import Industries from './pages/Industries';
 import Contact from './pages/Contact';
 
 // Blog pages
-import BlogIndex from './pages/blogs/BlogIndex';
+import BlogIndex from './pages/blogs/BlogIndex.jsx';
 import BiogasBlogs from './pages/blogs/biogas';
 import LicensingBlogs from './pages/blogs/licensing-certification';
 import LithiumBlogs from './pages/blogs/Lithium';

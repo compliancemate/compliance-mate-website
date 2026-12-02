@@ -2,16 +2,24 @@
 import { licensingBlogs } from './licensingBlogs.js';
 
 // Biogas articles
-import Loan from '../pages/blogs/biogas/compressed-biogas-plant-bank-loan-assistance.jsx';
-import Machinery from '../pages/blogs/biogas/compressed-biogas-plant-machinery-setup.jsx';
-import Feasibility from '../pages/blogs/biogas/compressed-biogas-project-planning-and-feasibility.jsx';
-import Subsidies from '../pages/blogs/biogas/compressed-biogas-subsidies-and-incentives.jsx';
+import Loan from '../Pages/Blogs/biogas/compressed-biogas-plant-bank-loan-assistance.jsx';
+import Machinery from '../Pages/Blogs/biogas/compressed-biogas-plant-machinery-setup.jsx';
+import Feasibility from '../Pages/Blogs/biogas/compressed-biogas-project-planning-and-feasibility.jsx';
+import Subsidies from '../Pages/Blogs/biogas/compressed-biogas-subsidies-and-incentives.jsx';
 
 // Lithium articles
 import LithiumManufacturingBlueprint from '../pages/blogs/Lithium/lithium-ion-manufacturing-master-blueprint.jsx';
 import LithiumComplianceCertification from '../pages/blogs/Lithium/lithium-ion-battery-compliance-certification.jsx';
 import LithiumBatteryMarketAnalysis from '../pages/blogs/Lithium/lithium-battery-market-analysis.jsx';
 
+// --------------------------------------------------------------------------------------------------
+
+import bankLoanAssistanceImage from '../assets/biogas/bankLoanAssistanceImage.png';
+import mechinaryAndSetupImage from '../assets/biogas/mechinaryAndSetupImage.png';
+import planningAndFeasibilityImage from '../assets/biogas/planningAndFeasiblityImage.png';
+import subsidiesAndIncentivesImage from '../assets/biogas/subsidiesAndIncentivesImage.png';
+
+// --------------------------------------------------------------------------------------------------
 
 
 export const categories = [
@@ -44,6 +52,7 @@ export const blogs = [
       'Explore CBG financing, lender requirements, documentation and project finance assistance.',
     readTime: '8 min read',
     icon: 'finance',
+    coverImage: bankLoanAssistanceImage,
     Component: Loan,
   },
   {
@@ -54,6 +63,7 @@ export const blogs = [
       'Understand feedstock handling, anaerobic digestion, gas upgrading and machinery selection.',
     readTime: '10 min read',
     icon: 'factory',
+    coverImage: mechinaryAndSetupImage,
     Component: Machinery,
   },
   {
@@ -64,6 +74,7 @@ export const blogs = [
       'Explore feedstock assessment, bankable DPR preparation and technical and financial feasibility.',
     readTime: '12 min read',
     icon: 'plan',
+    coverImage: planningAndFeasibilityImage,
     Component: Feasibility,
   },
   {
@@ -74,6 +85,7 @@ export const blogs = [
       'Learn about government incentive frameworks, eligibility and support considerations.',
     readTime: '9 min read',
     icon: 'leaf',
+    coverImage: subsidiesAndIncentivesImage,
     Component: Subsidies,
   },
   {
@@ -84,6 +96,7 @@ export const blogs = [
       'Explore lithium-ion battery manufacturing, machinery, cell chemistry, plant setup and regulatory compliance.',
     readTime: '14 min read',
     icon: 'factory',
+    coverImage: mechinaryAndSetupImage,
     Component: LithiumManufacturingBlueprint,
   },
   {

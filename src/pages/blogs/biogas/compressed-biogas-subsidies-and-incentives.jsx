@@ -1,8 +1,8 @@
 import StickyContactForm from '../../../components/stickyForm';
 export default function CBGSubsidies() {
-    return (<>
-      
-      <div className="w-full min-w-0 bg-[#f5f9fd] text-dark-blue [overflow-wrap:anywhere]">
+  return (<>
+
+    <div className="w-full min-w-0 bg-[#f5f9fd] text-dark-blue [overflow-wrap:anywhere]">
       <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-10">
         <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
           <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-12 [&_h1]:mb-6 [&_h1]:mt-5 [&_h1]:text-[clamp(2rem,4vw,3.25rem)] [&_h1]:font-extrabold [&_h1]:leading-[1.12] [&_h1]:tracking-tight [&_h1]:text-dark-blue [&_h2]:mb-4 [&_h2]:text-[clamp(1.45rem,2.6vw,2rem)] [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-dark-blue [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-dark-blue [&_p]:mb-4 [&_p]:text-[15px] [&_p]:leading-relaxed [&_p]:text-slate-600 [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5">
@@ -130,33 +130,122 @@ export default function CBGSubsidies() {
               </div>
             </section>
 
-            <section className="my-12 scroll-mt-24">
-              <span className="mb-3 inline-block text-xs font-bold uppercase tracking-widest text-primary-blue">05 / Eligibility</span>
+
+            <section className="my-12 w-full scroll-mt-24">
+
+              <span className="mb-3 inline-block text-xs font-bold uppercase tracking-widest text-primary-blue">
+                05 / Eligibility
+              </span>
+
               <h2>Who Can Benefit — and What Decides Eligibility?</h2>
+
               <p>
-                There is no universal “CBG subsidy eligibility certificate.” A project's eligibility is determined by the
-                applicable scheme and its conditions. In practice, the following facts usually matter.
+                There is no universal “CBG subsidy eligibility certificate.” A project's
+                eligibility is determined by the applicable scheme and its conditions.
+                In practice, the following facts usually matter.
               </p>
-              <div className="my-6 grid items-start gap-4 md:grid-cols-2">
-                <div className="grid gap-3">
-                  <div className="rounded-xl border border-slate-200 p-4 [&_strong]:mb-1 [&_strong]:block [&_span]:text-sm [&_span]:text-slate-600"><strong>Project type</strong><span>Greenfield plant, existing biogas upgrade or brownfield expansion may fall under different support provisions.</span></div>
-                  <div className="rounded-xl border border-slate-200 p-4 [&_strong]:mb-1 [&_strong]:block [&_span]:text-sm [&_span]:text-slate-600"><strong>Feedstock</strong><span>Agricultural residue, cattle dung, press mud, municipal organic waste and other biomass streams can have different technical and regulatory implications.</span></div>
-                  <div className="rounded-xl border border-slate-200 p-4 [&_strong]:mb-1 [&_strong]:block [&_span]:text-sm [&_span]:text-slate-600"><strong>Capacity</strong><span>Capacity and installed output can determine the quantum or ceiling of support under a particular component.</span></div>
-                  <div className="rounded-xl border border-slate-200 p-4 [&_strong]:mb-1 [&_strong]:block [&_span]:text-sm [&_span]:text-slate-600"><strong>Promoter and entity</strong><span>Private developers, MSMEs, cooperatives, rural entrepreneurs and other eligible entities may be addressed differently by specific programmes.</span></div>
-                  <div className="rounded-xl border border-slate-200 p-4 [&_strong]:mb-1 [&_strong]:block [&_span]:text-sm [&_span]:text-slate-600"><strong>Application timing</strong><span>For many financial-assistance programmes, applying before commissioning or within the defined application window is critical.</span></div>
-                  <div className="rounded-xl border border-slate-200 p-4 [&_strong]:mb-1 [&_strong]:block [&_span]:text-sm [&_span]:text-slate-600"><strong>Performance and records</strong><span>Plant commissioning, output, invoices, equipment records and compliance documentation may determine release of support.</span></div>
-                </div>
-                <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 [&_p]:!mb-0">
-                  <h3>One rule saves a lot of money</h3>
-                  <p>
-                    Never purchase major equipment on the assumption that a subsidy will definitely reimburse it later.
-                    First establish the applicable scheme, eligibility, approval sequence and documentary requirements.
+
+              {/* RESPONSIVE ELIGIBILITY CARDS */}
+
+              <div className="my-6 grid w-full grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <article className="flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                  <h3 className="mb-2 text-base font-bold leading-snug text-slate-800">
+                    Project Type
+                  </h3>
+                  <p className="mb-0 text-sm leading-6 text-slate-600">
+                    Greenfield plant, existing biogas upgrade or brownfield expansion
+                    may fall under different support provisions.
                   </p>
-                  <p>
-                    The financial model should work even when subsidy timing is slower than expected.
+                </article>
+
+                <article className="flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                  <h3 className="mb-2 text-base font-bold leading-snug text-slate-800">
+                    Feedstock
+                  </h3>
+                  <p className="mb-0 text-sm leading-6 text-slate-600">
+                    Agricultural residue, cattle dung, press mud, municipal organic
+                    waste and other biomass streams can have different technical
+                    and regulatory implications.
                   </p>
-                </div>
+                </article>
+
+                <article className="flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                  <h3 className="mb-2 text-base font-bold leading-snug text-slate-800">
+                    Capacity
+                  </h3>
+                  <p className="mb-0 text-sm leading-6 text-slate-600">
+                    Capacity and installed output can determine the quantum or
+                    ceiling of support under a particular component.
+                  </p>
+                </article>
+
+                <article className="flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                  <h3 className="mb-2 text-base font-bold leading-snug text-slate-800">
+                    Promoter and Entity
+                  </h3>
+                  <p className="mb-0 text-sm leading-6 text-slate-600">
+                    Private developers, MSMEs, cooperatives, rural entrepreneurs
+                    and other eligible entities may be addressed differently
+                    by specific programmes.
+                  </p>
+                </article>
+
+                <article className="flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                  <h3 className="mb-2 text-base font-bold leading-snug text-slate-800">
+                    Application Timing
+                  </h3>
+                  <p className="mb-0 text-sm leading-6 text-slate-600">
+                    For many financial-assistance programmes, applying before
+                    commissioning or within the defined application window is critical.
+                  </p>
+                </article>
+
+                <article className="flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                  <h3 className="mb-2 text-base font-bold leading-snug text-slate-800">
+                    Performance and Records
+                  </h3>
+                  <p className="mb-0 text-sm leading-6 text-slate-600">
+                    Plant commissioning, output, invoices, equipment records
+                    and compliance documentation may determine release of support.
+                  </p>
+                </article>
+
               </div>
+
+              {/* FULL-WIDTH BLUE INFORMATION PANEL */}
+
+              <div className="my-6 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-dark-blue to-[#075c69] p-5 text-white sm:p-6 lg:p-7">
+
+                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-8">
+
+                  <div className="min-w-0">
+                    <span className="mb-2 inline-block text-[11px] font-bold uppercase tracking-wider !text-white">
+                      Important Financial Advice
+                    </span>
+
+                    <h3 className="mb-0 text-xl font-bold leading-snug !text-white sm:text-2xl">
+                      One Rule Saves a Lot of Money
+                    </h3>
+                  </div>
+
+                  <div className="min-w-0 space-y-3">
+                    <p className="mb-0 text-sm leading-7 !text-white sm:text-base">
+                      Never purchase major equipment on the assumption that a subsidy
+                      will definitely reimburse it later. First establish the applicable
+                      scheme, eligibility, approval sequence and documentary requirements.
+                    </p>
+
+                    <p className="mb-0 text-sm leading-7 !text-white sm:text-base">
+                      The financial model should work even when subsidy timing is slower
+                      than expected.
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
+
             </section>
 
             <section className="my-12 scroll-mt-24">
@@ -278,14 +367,14 @@ export default function CBGSubsidies() {
             </div>
           </article>
 
-                    {/* ── STICKY SIDEBAR ── */}
+          {/* ── STICKY SIDEBAR ── */}
           <aside className="w-full min-w-0 self-start xl:sticky xl:top-24">
             <StickyContactForm />
           </aside>
         </div>
 
-        
+
       </div>
-      </div>
-    </>);
+    </div>
+  </>);
 }
