@@ -48,7 +48,7 @@ export default function UsedOilPlantSetup() {
               Used oil recycling can be a route back into manufacturing for entrepreneurs
               with an idle unit or experience in another industry. Start by checking
               whether your site, feedstock and intended product can support a viable
-              re-refining business.
+              re-refining business..
             </p>
             <img
               src={setupCover}
