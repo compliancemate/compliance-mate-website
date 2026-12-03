@@ -1,39 +1,36 @@
-
 import { useEffect, useState } from 'react';
 
 import logo from './assets/Logo.png';
 
-import Navbar from './components/Navbar';
-import IntroLoader from './components/IntroLoader';
-import Footer from './components/Footer';
+import Navbar from './components/Navbar.jsx';
+import IntroLoader from './components/IntroLoader.jsx';
+import Footer from './components/Footer.jsx';
 
 // Main pages
-import Home from './pages/Home';
-import About from './pages/About';
-import Industries from './pages/Industries';
-import Contact from './pages/Contact';
+import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
+import Industries from './pages/Industries.jsx';
+import Contact from './pages/Contact.jsx';
 
 // Blog pages
-import BlogIndex from './pages/blogs/BlogIndex';
-import BiogasBlogs from './pages/blogs/biogas';
-import LicensingBlogs from './pages/blogs/licensing-certification';
-import LithiumBlogs from './pages/blogs/Lithium';
-import UsedOilBlogs from './pages/blogs/usedoil';
-
+import BlogIndex from './pages/blogs/BlogIndex.jsx';
+import BiogasBlogs from './pages/blogs/biogas/index.jsx';
+import LicensingBlogs from './pages/blogs/licensing-certification/index.jsx';
+import LithiumBlogs from './pages/blogs/Lithium/index.jsx';
+import UsedOilBlogs from './pages/blogs/usedoil/index.jsx';
 
 
 // Services
-import Biogas from './pages/services/Biogas';
-import LicensingCertification from './pages/services/LicensingCertification';
-import DprFeasibility from './pages/services/DprFeasibility';
-import RecyclingConsultancy from './pages/services/RecyclingConsultancy';
-import BankLoanAssistance from './pages/services/BankLoanAssistance';
-import UsedOilRecycling from './pages/services/UsedOilRecycling';
+import Biogas from './pages/services/Biogas.jsx';
+import LicensingCertification from './pages/services/LicensingCertification.jsx';
+import DprFeasibility from './pages/services/DprFeasibility.jsx';
+import RecyclingConsultancy from './pages/services/RecyclingConsultancy.jsx';
+import BankLoanAssistance from './pages/services/BankLoanAssistance.jsx';
+import UsedOilRecycling from './pages/services/UsedOilRecycling.jsx';
 
 // Blog data and routes
-import { licenseRoutes } from './data/licenseRoutes';
-import { blogs } from './data/blogData';
-
+import { licenseRoutes } from './data/licenseRoutes.js';
+import { blogs, categories } from './data/blogData.js';
 
 const description = 'Environmental licensing, EPR compliance, compressed biogas plant setup, bankable DPRs and sustainable industrial project consultancy.';
 export const routes = {
@@ -147,14 +144,15 @@ export const routes = {
   ),
 };
 export function routeFor(url) {
-  return (
-    routes[url] || {
-      Component: NotFound,
-      title: "Page Not Found",
-      description: "The requested page could not be found.",
-      draft: true,
-    }
-  );
+  const route = Object.hasOwn(routes, url) ? routes[url] : undefined;
+  if (route?.Component && typeof route.Component !== "string") return route;
+
+  return {
+    Component: NotFound,
+    title: "Page Not Found",
+    description: "The requested page could not be found.",
+    draft: true,
+  };
 }
 function NotFound() {
   return (
@@ -199,6 +197,10 @@ export default function App({ initialPath }) {
   const { path, anchor } = location;
   const route = routeFor(path);
   const Page = route.Component;
+  const articleCategory = route.category === "usedoil" ? "used-oil" : route.category;
+  const articleCategoryTitle = articleCategory === "used-oil"
+    ? "Used Oil"
+    : categories.find((category) => category.slug === articleCategory)?.title ?? "Articles";
   useEffect(() => {
     const update = () => setLocation(readLocation());
     window.addEventListener("hashchange", update);
@@ -287,12 +289,8 @@ export default function App({ initialPath }) {
             className="mx-auto flex max-w-[1440px] flex-wrap gap-2 px-5 pt-5 text-xs font-semibold text-primary-blue"
           >
             <a href="/#home">Home</a> / <a href="/blogs">Blogs</a> /{" "}
-            <a href={`/blogs/${route.category}`}>
-              {route.category === "biogas"
-                ? "Biogas"
-                : route.category === "lithium"
-                  ? "Lithium"
-                  : "License & Certification"}
+            <a href={`/blogs/${articleCategory ?? ""}`}>
+              {articleCategoryTitle}
             </a>
           </nav>
         )}
