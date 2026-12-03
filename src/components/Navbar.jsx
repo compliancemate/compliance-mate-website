@@ -46,6 +46,8 @@ const menus = {
     ["Biogas", "/blogs/biogas", Leaf],
     ["License & Certification", "/blogs/licensing-certification", ShieldCheck],
     ["Lithium", "/blogs/lithium", FileText],
+    ['Used Oil', '/blogs/used-oil', Recycle],
+    ['Lithium Battery Market Analysis', '/blogs/lithium-battery-market-analysis', FileText],
   ],
 };
 export default function Navbar({

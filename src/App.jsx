@@ -18,6 +18,9 @@ import BlogIndex from './pages/blogs/BlogIndex';
 import BiogasBlogs from './pages/blogs/biogas';
 import LicensingBlogs from './pages/blogs/licensing-certification';
 import LithiumBlogs from './pages/blogs/Lithium';
+import UsedOilBlogs from './pages/blogs/usedoil';
+
+
 
 // Services
 import Biogas from './pages/services/Biogas';
@@ -25,13 +28,14 @@ import LicensingCertification from './pages/services/LicensingCertification';
 import DprFeasibility from './pages/services/DprFeasibility';
 import RecyclingConsultancy from './pages/services/RecyclingConsultancy';
 import BankLoanAssistance from './pages/services/BankLoanAssistance';
+import UsedOilRecycling from './pages/services/UsedOilRecycling';
 
 // Blog data and routes
 import { licenseRoutes } from './data/licenseRoutes';
 import { blogs } from './data/blogData';
 
 
-const description='Environmental licensing, EPR compliance, compressed biogas plant setup, bankable DPRs and sustainable industrial project consultancy.';
+const description = 'Environmental licensing, EPR compliance, compressed biogas plant setup, bankable DPRs and sustainable industrial project consultancy.';
 export const routes = {
   "/": {
     Component: Home,
@@ -73,6 +77,12 @@ export const routes = {
     title: "Lithium Blogs",
     description: "Guides on lithium-ion battery manufacturing and plant setup.",
   },
+  '/blogs/used-oil': {
+    Component: UsedOilBlogs,
+    title: 'Used Oil Recycling Blogs',
+    description: 'Guides to used oil plant setup, compliance and the Indian recycling market.',
+  },
+
   "/blogs/licensing-certification": {
     Component: LicensingBlogs,
     title: "License & Certification Blogs",
@@ -102,7 +112,7 @@ export const routes = {
   ...licenseRoutes,
   "/services/epr-compliance": {
     ...licenseRoutes[
-      "/services/licensing-certification/extended-producer-responsibility"
+    "/services/licensing-certification/extended-producer-responsibility"
     ],
     draft: true,
   },
@@ -281,8 +291,8 @@ export default function App({ initialPath }) {
               {route.category === "biogas"
                 ? "Biogas"
                 : route.category === "lithium"
-                    ? "Lithium"
-                    : "License & Certification"}
+                  ? "Lithium"
+                  : "License & Certification"}
             </a>
           </nav>
         )}

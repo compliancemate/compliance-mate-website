@@ -12,6 +12,12 @@ import LithiumManufacturingBlueprint from '../pages/blogs/Lithium/lithium-ion-ma
 import LithiumComplianceCertification from '../pages/blogs/Lithium/lithium-ion-battery-compliance-certification.jsx';
 import LithiumBatteryMarketAnalysis from '../pages/blogs/Lithium/lithium-battery-market-analysis.jsx';
 
+// Used Oil Recycling articles
+
+import UsedOilSetup from '../pages/blogs/usedoil/used-oil-recycling-plant-setup.jsx';
+import UsedOilCompliance from '../pages/blogs/usedoil/used-oil-recycling-compliance-certification.jsx';
+import UsedOilMarket from '../pages/blogs/usedoil/used-oil-recycling-market-analysis.jsx';
+
 // --------------------------------------------------------------------------------------------------
 
 import bankLoanAssistanceImage from '../assets/biogas/bankLoanAssistanceImage.png';
@@ -20,6 +26,20 @@ import planningAndFeasibilityImage from '../assets/biogas/planningAndFeasiblityI
 import subsidiesAndIncentivesImage from '../assets/biogas/subsidiesAndIncentivesImage.png';
 
 // --------------------------------------------------------------------------------------------------
+
+// used oil recycling blog images
+import usedOilrecyclingSetupImage from '../assets/usedoil/usedOilRecyclingSetupImage.png';
+import usedOilRecyclingComplianceCertificationImage from '../assets/usedoil/usedOilComplianceCertificationImage.png';
+import usedOilRecyclingMarketAnalysisImage from '../assets/usedoil/usedOilRecyclingMarketImage.png';
+// ---------------------------------------------------------------------------------------------
+// lithium blog images
+import lithiumManufacturingBlueprintImage from '../assets/lithium/lithiumIonBatteryManufacturingImage.png';
+import lithiumComplianceCertificationImage from '../assets/lithium/lithiumIonBatteryComplianceCertificationImage.png';
+import lithiumBatteryMarketAnalysisImage from '../assets/lithium/lithiumBatteryRecyclingMarketImage.png';
+
+// -------------------------------------------------------------------------------------------------------
+
+
 
 
 export const categories = [
@@ -41,7 +61,17 @@ export const categories = [
     description:
       'Guides to lithium-ion battery manufacturing, technology, plant setup and compliance.',
   },
+  {
+    slug: 'used-oil',
+    title: 'Used Oil',
+    description: 'Guides to used oil plant setup, compliance and the Indian recycling market.',
+  },
 ];
+
+// ------------------------------------------------------------------------------------------------
+
+
+// -----------------------------------------------------------------------------------------------
 
 export const blogs = [
   {
@@ -88,6 +118,9 @@ export const blogs = [
     coverImage: subsidiesAndIncentivesImage,
     Component: Subsidies,
   },
+
+  // Lithium articles
+
   {
     slug: 'lithium-ion-manufacturing-master-blueprint',
     category: 'lithium',
@@ -96,7 +129,7 @@ export const blogs = [
       'Explore lithium-ion battery manufacturing, machinery, cell chemistry, plant setup and regulatory compliance.',
     readTime: '14 min read',
     icon: 'factory',
-    coverImage: mechinaryAndSetupImage,
+    coverImage: lithiumManufacturingBlueprintImage,
     Component: LithiumManufacturingBlueprint,
   },
   {
@@ -107,6 +140,7 @@ export const blogs = [
       'Learn about BIS certification, EV battery standards, CTE/CTO approvals and CPCB EPR compliance.',
     readTime: '12 min read',
     icon: 'plan',
+    coverImage: lithiumComplianceCertificationImage,
     Component: LithiumComplianceCertification,
   },
   {
@@ -117,7 +151,35 @@ export const blogs = [
       'Explore battery collection strategies, recycling markets and future EV battery opportunities.',
     readTime: '10 min read',
     icon: 'finance',
+    coverImage: lithiumBatteryMarketAnalysisImage,
     Component: LithiumBatteryMarketAnalysis,
+  },
+
+  // used oil articles
+
+  {
+    slug: 'used-oil-recycling-plant-setup',
+    category: 'used-oil',
+    title: 'Used Oil Recycling Plant Setup in India',
+    description: 'Plan your plant, assess reusable assets, compare machinery and prepare a bankable DPR.',
+    coverImage: usedOilrecyclingSetupImage,
+    Component: UsedOilSetup,
+  },
+  {
+    slug: 'used-oil-recycling-compliance-certification',
+    category: 'used-oil',
+    title: 'Used Oil Compliance & Certification in India',
+    description: 'Understand plant consents, hazardous waste authorisation and CPCB recycler registration.',
+    coverImage: usedOilRecyclingComplianceCertificationImage,
+    Component: UsedOilCompliance,
+  },
+  {
+    slug: 'used-oil-recycling-market-analysis',
+    category: 'used-oil',
+    title: 'India’s Used Oil Recycling Market',
+    description: 'Assess local feedstock supply, base oil buyers, EPR demand and project economics.',
+    coverImage: usedOilRecyclingMarketAnalysisImage,
+    Component: UsedOilMarket,
   },
 
   ...licensingBlogs,

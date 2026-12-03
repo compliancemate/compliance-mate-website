@@ -27,6 +27,7 @@ import {
   Factory,
   ChartNoAxesCombined,
   ClipboardList,
+  Recycle,
 } from 'lucide-react';
 import { blogs, categories } from '../../data/blogData';
 
@@ -35,6 +36,10 @@ import machineryCover from '../../assets/biogas/mechinaryAndSetupImage.png';
 import planningCover from '../../assets/biogas/planningAndFeasiblityImage.png';
 import subsidiesCover from '../../assets/biogas/subsidiesAndIncentivesImage.png';
 
+// used oil blog covers
+import usedOilSetupCover from '../../assets/usedoil/usedOilRecyclingSetupImage.png';
+import usedOilComplianceCover from '../../assets/usedoil/usedOilComplianceCertificationImage.png';
+import usedOilMarketCover from '../../assets/usedoil/usedOilRecyclingMarketImage.png';
 const articleIcons = {
   finance: ChartNoAxesCombined,
   factory: Factory,
@@ -49,10 +54,23 @@ const biogasCovers = {
   'compressed-biogas-subsidies-and-incentives': subsidiesCover,
 };
 
-export default function BlogIndex({ category }) {
+// used oil covers
+
+const usedOilCovers = {
+  'used-oil-recycling-plant-setup': usedOilSetupCover,
+  'used-oil-recycling-compliance-certification': usedOilComplianceCover,
+  'used-oil-recycling-market-analysis': usedOilMarketCover,
+};
+
+function normalizeCategory(slug) {
+  return slug === 'usedoil' ? 'used-oil' : slug;
+}
+
+export default function BlogIndex({ category: requestedCategory }) {
+  const category = normalizeCategory(requestedCategory);
   const [query, setQuery] = useState('');
-  const selected = categories.find((item) => item.slug === category);
-  const available = blogs.filter((blog) => !category || blog.category === category);
+  const selected = categories.find((item) => normalizeCategory(item.slug) === category);
+  const available = blogs.filter((blog) => !category || normalizeCategory(blog.category) === category);
   const searchTerm = query.trim().toLowerCase();
   const visible = available.filter((blog) =>
     `${blog.title} ${blog.description}`.toLowerCase().includes(searchTerm),
@@ -99,12 +117,12 @@ export default function BlogIndex({ category }) {
       <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
         <nav aria-label="Blog categories" className="mb-8 flex flex-wrap gap-2">
           {[{ slug: '', title: 'All Blogs' }, ...categories].map((item) => {
-            const isCurrent = (category || '') === item.slug;
+            const isCurrent = (category || '') === normalizeCategory(item.slug);
 
             return (
               <a
                 key={item.slug}
-                href={item.slug ? `/blogs/${item.slug}` : '/blogs'}
+                href={item.slug ? `/blogs/${normalizeCategory(item.slug)}` : '/blogs'}
                 aria-current={isCurrent ? 'page' : undefined}
                 className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${isCurrent
                   ? 'border-primary-blue bg-primary-blue text-white'
@@ -120,12 +138,11 @@ export default function BlogIndex({ category }) {
         {!category && (
           <div className="mb-9 grid gap-4 md:grid-cols-2">
             {categories.map((item, index) => {
-              const Icon = index ? ShieldCheck : Leaf;
-
+              const Icon = normalizeCategory(item.slug) === 'used-oil' ? Recycle : index ? ShieldCheck : Leaf;
               return (
                 <a
                   key={item.slug}
-                  href={`/blogs/${item.slug}`}
+                  href={`/blogs/${normalizeCategory(item.slug)}`}
                   className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-lg"
                 >
                   <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-lime-100 to-blue-50 text-emerald-800">
@@ -172,7 +189,10 @@ export default function BlogIndex({ category }) {
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {visible.map((blog, index) => {
             const Icon = articleIcons[blog.icon] || BookOpen;
-            const assignedCover = blog.coverImage;
+            const assignedCover =
+              normalizeCategory(blog.category) === 'used-oil'
+                ? usedOilCovers[blog.slug.replace(/-india$/, '')] ?? blog.coverImage
+                : blog.coverImage;
             const isBiogasCover = Object.values(biogasCovers).includes(assignedCover);
 
             const coverImage =
@@ -181,13 +201,15 @@ export default function BlogIndex({ category }) {
                 : isBiogasCover
                   ? undefined
                   : assignedCover;
+
             const articleUrl = `/blogs/${blog.slug}`;
             const categoryTitle = categories.find(
-              (item) => item.slug === blog.category,
+              (item) => normalizeCategory(item.slug) === normalizeCategory(blog.category),
             )?.title;
             const placeholderColor = index % 2
               ? 'bg-blue-50 text-primary-blue'
               : 'bg-emerald-50 text-emerald-800';
+
 
             return (
               <article

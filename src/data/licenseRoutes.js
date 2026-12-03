@@ -11,5 +11,7 @@ import WirelessPlanningCommission from '../pages/services/licensing/WirelessPlan
 import DirectorateGeneralForeignTrade from '../pages/services/licensing/DirectorateGeneralForeignTrade';
 import HazardousWasteImportAuthorization from '../pages/services/licensing/HazardousWasteImportAuthorization';
 import ExtendedProducerResponsibility from '../pages/services/licensing/ExtendedProducerResponsibility';
+// -------------------------------------------------------------------------------------------------------
+// ---------------------------------------------------------
 const components = { ConsentToEstablish, ConsentToOperate, HazardousWasteAuthorization, BiomedicalWasteAuthorization, HazardousWasteImportAuthorization, ExtendedProducerResponsibility, CompulsoryRegistrationScheme, IndianStandardsInstitute, ForeignManufacturersCertificationScheme, LegalMetrologyPackagedCommodities, WirelessPlanningCommission, DirectorateGeneralForeignTrade };
 export const licenseRoutes = Object.fromEntries(licenseCategories.map(item => [`${licenseBase}/${item.slug}`, {Component:components[item.file],title:`${item.title} Consultancy in India`,description:item.description,draft:false}]));
