@@ -94,7 +94,7 @@ The build compiles the SPA and then generates prerendered HTML files for every c
 - All 17 configured pages rendered through React's server renderer; Tailwind v4 utilities compiled from the complete source.
 - Desktop and mobile browser preview tested in a local harness, including category rendering, blog search, form's disconnected state, and logo sizing. Browser location was simulated in the harness because direct navigation is blocked by this environment; production navigation/deployment should also be tested on your machine.
 - The original archive included native Windows Vite/Rolldown/Lightning CSS modules. Linux native modules could not be downloaded in the current environment; the standard `npm run build` could not be executed end-to-end here. Install clean dependencies on your machine and run the commands above.
-- Two telephone numbers exist in the supplied source: +91 9773870268 (home/contact and some articles) and +91 8796711794 (footer, WhatsApp and form). Both are retained; verify them before publication.
+- Two telephone numbers exist in the supplied source: +91 9773870268 (home/contact and some articles) and +91 9773870268 (footer, WhatsApp and form). Both are retained; verify them before publication.
 
 
 ## Completed licensing service pages (November 2026)

@@ -4,7 +4,7 @@ import StickyContactForm from '../../components/stickyForm';
 
 // Compliance Mate — CBG & Biogas Plant Setup
 // Replace src/pages/services/Biogas.jsx with this file.
-const PHONE = '8796711794';
+const PHONE = '9773870268';
 const services = [
   { icon: Map, label: '01 / PLAN', title: 'Project feasibility & site selection', text: 'Evaluate the project before committing capital. We help assess the site, feedstock availability, expected gas yield and target production capacity.', points: ['Feedstock sourcing and seasonal availability', 'Land, access, utilities and site suitability', 'Preliminary technical and commercial feasibility'] },
   { icon: FileText, label: '02 / DOCUMENT', title: 'Bankable detailed project report', text: 'Develop a structured DPR that brings together the engineering concept, implementation plan and project economics.', points: ['Process design and machinery scope', 'CAPEX, OPEX, cash flow and sensitivity analysis', 'Implementation schedule and financing documentation'] },
