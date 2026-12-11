@@ -32,11 +32,11 @@ import UsedOilRecycling from './pages/services/UsedOilRecycling.jsx';
 import { licenseRoutes } from './data/licenseRoutes.js';
 import { blogs, categories } from './data/blogData.js';
 
-const description = 'Environmental licensing, EPR compliance, compressed biogas plant setup, bankable DPRs and sustainable industrial project consultancy.';
+const description = 'Compliance Mate delivers turnkey CBG plant setup, engineering, procurement, construction, machinery installation and commissioning across India.';
 export const routes = {
   "/": {
     Component: Home,
-    title: "Environmental Compliance & CBG Plant Consultancy",
+    title: "CBG Plant EPC Contractor in India",
     description,
   },
   "/about": {
