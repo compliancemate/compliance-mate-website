@@ -1,4 +1,3 @@
-
 import { licensingBlogs } from './licensingBlogs.js';
 
 // Biogas articles
@@ -6,6 +5,15 @@ import Loan from '../pages/blogs/biogas/compressed-biogas-plant-bank-loan-assist
 import Machinery from '../pages/blogs/biogas/compressed-biogas-plant-machinery-setup.jsx';
 import Feasibility from '../pages/blogs/biogas/compressed-biogas-project-planning-and-feasibility.jsx';
 import Subsidies from '../pages/blogs/biogas/compressed-biogas-subsidies-and-incentives.jsx';
+
+import ApprovalCompliance from '../pages/blogs/biogas/compressed-biogas-approval-compliance.jsx';
+import DigestateManagement from '../pages/blogs/biogas/compressed-biogas-digestate-by-product-operations.jsx';
+import FeedstockSelection from '../pages/blogs/biogas/compressed-biogas-feedstock-selection.jsx';
+import LandSiteSelection from '../pages/blogs/biogas/compressed-biogas-land-site-selection.jsx';
+import ProjectCostProfitability from '../pages/blogs/biogas/compressed-biogas-project-cost-profitability.jsx';
+import ProjectCostExecution from '../pages/blogs/biogas/compressed-biogas-project-cost-execution.jsx';
+import RestartBusiness from '../pages/blogs/biogas/compressed-biogas-restart-business.jsx';
+import TechnologyVendorSelection from '../pages/blogs/biogas/compressed-biogas-technology-vendor-selection.jsx';
 
 // Lithium articles
 import LithiumManufacturingBlueprint from '../pages/blogs/Lithium/lithium-ion-manufacturing-master-blueprint.jsx';
@@ -24,6 +32,15 @@ import bankLoanAssistanceImage from '../assets/biogas/bankLoanAssistanceImage.pn
 import mechinaryAndSetupImage from '../assets/biogas/mechinaryAndSetupImage.png';
 import planningAndFeasibilityImage from '../assets/biogas/planningAndFeasiblityImage.png';
 import subsidiesAndIncentivesImage from '../assets/biogas/subsidiesAndIncentivesImage.png';
+import approvalComplianceImage from '../assets/biogas/approvalComplianceImage.png';
+import digestateManagementImage from '../assets/biogas/digestateManagementImage.png';
+import feedstockSelectionImage from '../assets/biogas/feedstockSelectionImage.png';
+import landSiteSelectionImage from '../assets/biogas/landSiteSelectionImage.png';
+import projectCostProfitabilityImage from '../assets/biogas/projectCostProfitabilityImage.png';
+import projectCostExecutionImage from '../assets/biogas/projectCostExecutionImage.png';
+import restartBusinessImage from '../assets/biogas/restartBusinessImage.png';
+import technologyVendorSelectionImage from '../assets/biogas/technologyVendorSelectionImage.png'; 
+
 
 // --------------------------------------------------------------------------------------------------
 
@@ -118,6 +135,103 @@ export const blogs = [
     coverImage: subsidiesAndIncentivesImage,
     Component: Subsidies,
   },
+
+  // -----------------------------------other eight blogs in biogas category---------------------------------------------
+
+  {
+    slug: 'compressed-biogas-plant-approval-compliance',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Approval & Compliance',
+    description:
+      'Understand the approval process, regulatory requirements, and compliance considerations for CBG plants.',
+    readTime: '10 min read',
+    icon: 'leaf',
+    coverImage: approvalComplianceImage,
+    Component: ApprovalCompliance,
+  },
+  {
+    slug: 'cbg-digestate-byproduct-operations',
+    category: 'biogas',
+    title:
+      'CBG Plant Digestate Management: Turning a By-product into a Planned Revenue and Compliance Stream',
+    description:
+      'Learn about digestate management strategies, revenue opportunities and compliance considerations.',
+    readTime: '11 min read',
+    icon: 'leaf',
+    coverImage: digestateManagementImage,
+    Component: DigestateManagement,
+  },
+  {
+    slug: 'compressed-biogas-plant-feedstock-selection',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Feedstock Selection',
+    description:
+      'Understand feedstock types, selection criteria, and considerations for CBG plant setup.',
+    readTime: '9 min read',
+    icon: 'leaf',
+    coverImage: feedstockSelectionImage,
+    Component: FeedstockSelection,
+  },
+  {
+    slug: 'compressed-biogas-plant-land-site-selection',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Land & Site Selection',
+    description:
+      'Understand land requirements, site selection criteria, and regulatory considerations for CBG plant setup.',
+    readTime: '8 min read',
+    icon: 'map-pin',
+    coverImage: landSiteSelectionImage,
+    Component: LandSiteSelection,
+  },
+  {
+    slug: 'compressed-biogas-plant-project-cost-profitability',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Project Cost & Profitability',
+    description:
+      'Understand the financial aspects, cost estimation, and profitability analysis for CBG plant projects.',
+    readTime: '10 min read',
+    icon: 'dollar-sign',
+    coverImage: projectCostProfitabilityImage,
+    Component: ProjectCostProfitability,
+  },
+  {
+    slug: 'compressed-biogas-project-cost-execution',
+    category: 'biogas',
+    title: 'Compressed Biogas Project Cost & Execution',
+    description:
+      'Learn about project cost estimation, execution strategies, and financial planning for CBG plant projects.',
+    readTime: '9 min read',
+    icon: 'dollar-sign',
+    coverImage: projectCostExecutionImage,
+    Component: ProjectCostExecution,
+  },
+  {
+    slug: 'compressed-biogas-restart-business',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Restart & Business Continuity',
+    description:
+      'Understand the restart process, business continuity planning, and operational considerations for CBG plants.',
+    readTime: '8 min read',
+    icon: 'refresh-cw',
+    coverImage: restartBusinessImage,
+    Component: RestartBusiness,
+  },
+  {
+    slug: 'compressed-biogas-technology-vendor-selection',
+    category: 'biogas',
+    title: 'Compressed Biogas Technology Vendor Selection',
+    description:
+      'Explore technology vendor selection, evaluation criteria, and best practices for CBG plant setup.',
+    readTime: '9 min read',
+    icon: 'factory',
+    coverImage: technologyVendorSelectionImage,
+    Component: TechnologyVendorSelection,
+  },
+
+  // -------------------------------------------------------------------------------------------------------
+
+
+  
 
   // Lithium articles
 
