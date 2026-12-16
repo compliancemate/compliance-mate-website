@@ -25,7 +25,7 @@ const WHATSAPP_URL =
   );
 const SOCIAL_URLS = {
   instagram: "https://www.instagram.com/compliancemate.co.in/?hl=en",
-  youtube: "",
+  youtube: "https://www.youtube.com/@compliancemate",
   facebook: "https://www.facebook.com/profile.php?id=61596865203828",
   linkedin: "https://www.linkedin.com/in/compliance-mate-408449452",
   twitter: "https://x.com/Compliancemate_",
