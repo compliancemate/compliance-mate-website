@@ -14,6 +14,15 @@ import ProjectCostProfitability from '../pages/blogs/biogas/compressed-biogas-pr
 import ProjectCostExecution from '../pages/blogs/biogas/compressed-biogas-project-cost-execution.jsx';
 import RestartBusiness from '../pages/blogs/biogas/compressed-biogas-restart-business.jsx';
 import TechnologyVendorSelection from '../pages/blogs/biogas/compressed-biogas-technology-vendor-selection.jsx';
+// ---------------------------------------More Pages added of Compressed Biogas--------------------------------
+import BiogasInletoutletDesign from "../pages/blogs/biogas/compressed-biogas-inlet-outlet.jsx";
+import BiogasPlantWorking from "../pages/blogs/biogas/compressed-biogas-plant-working.jsx";
+import BiogasPlantInstallation from "../pages/blogs/biogas/compressed-biogas-plant-installation.jsx";
+import FoodWasteBiogasPlantOdorLeakage from "../pages/blogs/biogas/compressed-biogas-food-waste-plant-odor-leakage.jsx";
+import BiogasFoodWasteYield from '../../../../../Downloads/compressed-biogas-food-waste-yield.jsx';
+import Biogas500KgKitchenWastePlant from "../pages/blogs/biogas/compressed-biogas-500-kg-kitchen-waste-plant.jsx";
+
+// --------------------------------------------------------------------------------------------------------------------
 
 // Lithium articles
 import LithiumManufacturingBlueprint from '../pages/blogs/Lithium/lithium-ion-manufacturing-master-blueprint.jsx';
@@ -39,8 +48,13 @@ import landSiteSelectionImage from '../assets/biogas/landSiteSelectionImage.png'
 import projectCostProfitabilityImage from '../assets/biogas/projectCostProfitabilityImage.png';
 import projectCostExecutionImage from '../assets/biogas/projectCostExecutionImage.png';
 import restartBusinessImage from '../assets/biogas/restartBusinessImage.png';
-import technologyVendorSelectionImage from '../assets/biogas/technologyVendorSelectionImage.png'; 
-
+import technologyVendorSelectionImage from '../assets/biogas/technologyVendorSelectionImage.png';
+import compressedBiogasInletOutlet from "../assets/biogas/compressedBiogasInletOutlet.png";
+import compressedBiogasPlantWorking from "../assets/biogas/compressedBiogasPlantWorking.png";
+import compressedBiogasPlantInstallation from "../assets/biogas/compressedBiogasPlantInstallation.png";
+import compressedBiogasFoodWastePlantOdorLeakage from "../assets/biogas/compressedBiogasFoodWastePlantOdorLeakage.png";
+import compressedBiogasFoodWasteYield from "../assets/biogas/compressedBiogasFoodWasteYield.png";
+import compressedBiogas500KgKitchenWastePlant from "../assets/biogas/compressedBiogas500KgKitchenWastePlant.png";
 
 // --------------------------------------------------------------------------------------------------
 
@@ -230,8 +244,80 @@ export const blogs = [
 
   // -------------------------------------------------------------------------------------------------------
 
+  // -----------------------------------------------More Blogs added of Compressed Biogas--------------------------------
+  {
+    slug: 'compressed-biogas-inlet-outlet-design',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Inlet & Outlet Design',
+    description:
+      'Learn about inlet and outlet design considerations, flow management, and operational efficiency for CBG plants.',
+    readTime: '10 min read',
+    icon: 'settings',
+    coverImage: compressedBiogasInletOutlet, 
+    Component: BiogasInletoutletDesign,
 
-  
+  },
+  {
+    slug: 'compressed-biogas-plant-working',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Working Principles',
+    description:
+      'Understand the working principles, operational mechanisms, and efficiency factors for CBG plants.',
+    readTime: '12 min read',
+    icon: 'cog',
+    coverImage: compressedBiogasPlantWorking,
+    Component: BiogasPlantWorking,
+  },
+  {
+    slug: 'compressed-biogas-plant-installation',
+    category: 'biogas',
+    title: 'Compressed Biogas Plant Installation Guide',
+    description:
+      'Learn about installation procedures, site preparation, and commissioning processes for CBG plants.',
+    readTime: '11 min read',
+    icon: 'tool',
+    coverImage: compressedBiogasPlantInstallation,
+    Component: BiogasPlantInstallation,
+  },
+  {
+    slug: 'compressed-biogas-food-waste-plant-odor-leakage',
+    category: 'biogas',
+    title: 'How Do I Prevent Odor and Leakage Issues in a Food Waste Biogas Plant?',
+    description:
+      'Learn how to prevent odor, methane leakage and slurry leakage in food waste biogas plants, avoid costly operational mistakes, and start or restart your CBG business with Compliance Mate.',
+    readTime: '14 min read',
+    icon: 'tool',
+    coverImage: compressedBiogasFoodWastePlantOdorLeakage,
+    Component: FoodWasteBiogasPlantOdorLeakage,
+  },
+  {
+    slug: 'compressed-biogas-food-waste-yield',
+    category: 'biogas',
+    title: 'How Much Biogas Is Produced from 1 kg of Food Waste?',
+    description:
+      'Discover biogas production from 1 kg of food waste, CBG yield calculations, common pitfalls, and how Compliance Mate helps start or restart compressed biogas plants in India.',
+    readTime: '14 min read',
+    icon: 'tool',
+    coverImage: compressedBiogasFoodWasteYield,
+    Component: BiogasFoodWasteYield,
+  },
+  {
+    slug: 'compressed-biogas-500-kg-kitchen-waste-plant',
+    category: 'biogas',
+    title: 'How Can We Set Up a 500 kg Capacity Biogas Plant for Converting Kitchen Waste into Biogas?',
+    description:
+      'Learn how to install a 500 kg/day kitchen waste biogas plant, estimate biogas production, understand machinery, investment, benefits, government approvals, and how Compliance Mate helps establish or restart biogas projects.',
+    readTime: '15 min read',
+    icon: 'tool',
+    coverImage: compressedBiogas500KgKitchenWastePlant,
+    Component: Biogas500KgKitchenWastePlant,
+  },
+
+
+  // ----------------------------------------------------------------------------------------------------------------------
+
+
+
 
   // Lithium articles
 
