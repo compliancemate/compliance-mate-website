@@ -23,22 +23,38 @@ const schema = {
 
 const styles = `
 .cm-biogas-blog *{box-sizing:border-box}
-.cm-biogas-blog{margin:0;font:17px/1.75 system-ui,sans-serif;color:#24352e;background:#fff}
-.cm-biogas-blog main,.cm-biogas-blog footer{max-width:1000px;margin:auto;padding:clamp(18px,4vw,48px)}
-.cm-biogas-blog h1{font-size:clamp(30px,5vw,48px);line-height:1.18}
-.cm-biogas-blog h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:2em;color:#164d37}
-.cm-biogas-blog h3{line-height:1.4}
-.cm-biogas-blog a{color:#12613f;overflow-wrap:anywhere}
-.cm-biogas-blog figure{margin:24px 0}
-.cm-biogas-blog svg{width:100%;height:auto;display:block;background:#f0f7f3;border-radius:12px}
-.cm-biogas-blog figcaption{font-size:14px;color:#47594e}
-.cm-biogas-blog .cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
-.cm-biogas-blog .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
-.cm-biogas-blog footer{border-top:1px solid #ccd9d0}
-.cm-biogas-blog nav{display:flex;flex-wrap:wrap;gap:16px}
-.cm-biogas-blog details{border-bottom:1px solid #d8e3dc;padding:14px 0}
-.cm-biogas-blog summary{font-weight:650;cursor:pointer}
-.cm-biogas-blog a:focus-visible,.cm-biogas-blog summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-biogas-blog{margin:0;background:#f5f9fd;color:#24352e;font:17px/1.75 system-ui,sans-serif;width:100%;min-width:0}
+.cm-biogas-blog .cminlet-layout{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,2.5vw,40px) clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(24px,2vw,32px);align-items:start}
+.cm-biogas-blog .cminlet-article{width:100%;min-width:0;max-width:none;overflow-wrap:anywhere}
+.cm-biogas-blog .cminlet-hero{display:block;width:100%;background:linear-gradient(135deg,#071B40,#003d79 55%,#005BB5);color:#fff;border-radius:24px;padding:clamp(24px,3vw,48px);margin:0 0 32px}
+.cm-biogas-blog .cminlet-hero h1{margin:16px 0 20px;font-size:clamp(30px,3.4vw,55px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff}
+.cm-biogas-blog .cminlet-hero p{margin:0 0 14px;color:#fff;line-height:1.65;font-size:clamp(16px,1.2vw,20px)}
+.cm-biogas-blog .cminlet-hero .cminlet-kicker{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.cm-biogas-blog .cminlet-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cm-biogas-blog .cminlet-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:750;line-height:1.5}
+.cm-biogas-blog .cminlet-actions .cminlet-call{background:#80C900;color:#071B40}
+.cm-biogas-blog .cminlet-actions .cminlet-register{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cm-biogas-blog .cminlet-actions .cminlet-register:hover{background:rgba(255,255,255,.1)}
+.cm-biogas-blog .cminlet-body{min-width:0;overflow-wrap:anywhere;padding:0 0 24px}
+.cm-biogas-blog .cminlet-body>section:first-child>h2{margin-top:0}
+.cm-biogas-blog .cminlet-sidebar{position:sticky;top:96px;align-self:start;min-width:0;width:100%;scroll-margin-top:112px}
+@media(max-width:1023px){.cm-biogas-blog .cminlet-layout{grid-template-columns:minmax(0,1fr)}.cm-biogas-blog .cminlet-sidebar{position:static;max-width:390px;margin:0 auto}}
+@media(max-width:640px){.cm-biogas-blog .cminlet-hero{padding:24px 20px;border-radius:20px}.cm-biogas-blog .cminlet-actions a{width:100%}}
+.cm-biogas-blog .cminlet-body h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:2em;color:#164d37}
+.cm-biogas-blog .cminlet-body h3{line-height:1.4}
+.cm-biogas-blog .cminlet-body a{color:#12613f;overflow-wrap:anywhere}
+.cm-biogas-blog .cminlet-body figure{margin:24px 0}
+.cm-biogas-blog .cminlet-body svg{width:100%;height:auto;display:block;background:#f0f7f3;border-radius:12px}
+.cm-biogas-blog .cminlet-body figcaption{font-size:14px;color:#47594e}
+.cm-biogas-blog .cminlet-body .cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
+.cm-biogas-blog .cminlet-body .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+.cm-biogas-blog > footer{border-top:1px solid #ccd9d0}
+.cm-biogas-blog > footer nav{display:flex;flex-wrap:wrap;gap:16px}
+.cm-biogas-blog .cminlet-body details{border-bottom:1px solid #d8e3dc;padding:14px 0}
+.cm-biogas-blog .cminlet-body summary{font-weight:650;cursor:pointer}
+.cm-biogas-blog .cminlet-body a:focus-visible,.cm-biogas-blog .cminlet-body summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-biogas-blog > footer{width:100%;max-width:1440px;margin:auto;padding:clamp(18px,4vw,48px);overflow-wrap:anywhere}
+.cm-biogas-blog > footer a{color:#12613f;overflow-wrap:anywhere}
 `;
 
 export default function BiogasInletOutletBlog() {
@@ -55,14 +71,16 @@ export default function BiogasInletOutletBlog() {
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <style>{styles}</style>
       <div className="cm-biogas-blog">
-      <main>
-      <article>
-      <header>
-      <p>Compliance Mate | CBG Engineering &amp; Business Guide</p>
-      <h1>Biogas Plant Inlet vs Outlet: Which Should Be Higher? Design, Benefits and Costly Mistakes to Avoid</h1>
+      <div className="cminlet-layout">
+      <article className="cminlet-article">
+      <header className="cminlet-hero" style={{ background: "linear-gradient(135deg, #071B40, #003d79 55%, #005BB5)", color: "#fff" }}>
+      <p className="cminlet-kicker">Compliance Mate | CBG Engineering &amp; Business Guide</p>
+      <h1 style={{ color: "#fff" }}>Biogas Plant Inlet vs Outlet: Which Should Be Higher? Design, Benefits and Costly Mistakes to Avoid</h1>
       <p>When you invest in a compressed biogas plant, small engineering decisions can have a surprisingly large impact on your business. One such decision is the elevation of the inlet and outlet of the anaerobic digester. Getting it wrong can lead to feeding difficulties, slurry overflow, downtime and unnecessary modifications.</p>
       <p>Whether you are building your first CBG plant or restarting an existing facility, understanding this basic principle can help you ask better questions before committing your capital.</p>
+      <div className="cminlet-actions"><a className="cminlet-call" href="tel:+919773870268">Call Compliance Mate</a><a className="cminlet-register" href="#cbg-project-enquiry">Register your project →</a></div>
       </header>
+      <div className="cminlet-body">
       <section>
       <h2>Which should be higher: the inlet or the outlet?</h2>
       <p>In a typical gravity-fed biogas plant, the upstream feeding liquid level is higher than the downstream overflow level so that slurry can move under gravity. However, this does not mean that the inlet pipe penetration must always be physically higher than the outlet pipe penetration. In pumped-feed industrial digesters, the arrangement depends on hydraulic design, operating liquid level, gas pressure, pipe losses and the selected technology.</p>
@@ -158,14 +176,15 @@ export default function BiogasInletOutletBlog() {
       <p>We welcome you if you want to do business with us and get in touch with us</p><a className="button" href="https://wa.me/919773870268">Discuss your CBG project on WhatsApp</a>
       <p>+91 97738 70268</p>
       </section>
+      </div>
       </article>
-      </main>
+      <aside id="cbg-project-enquiry" className="cminlet-sidebar w-full min-w-0 self-start"><StickyContactForm sticky={false} /></aside>
+      </div>
       <footer><strong>Compliance Mate</strong>
       <p>Compressed biogas project consultancy and compliance support</p>
       <nav aria-label="Social media and contact"><a href="https://www.compliancemate.co.in/">Website</a><a href="https://wa.me/919773870268">WhatsApp</a><a href="https://www.instagram.com/reel/DhQWhkKqWqL/">Instagram</a><a href="https://www.facebook.com/reel/3098870080459471">Facebook</a><a href="https://x.com/Compliancemate_/status/2135402725479452987">X</a><a href="https://www.linkedin.com/in/compliance-mate-408449452/">LinkedIn</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541168972256382976/">Latest video on LinkedIn</a>
       </nav>
       </footer>
-        {/* <aside className="min-w-0 self-start xl:sticky xl:top-24"><StickyContactForm /></aside> */}
       </div>
       
     </>
