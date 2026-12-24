@@ -1,4 +1,5 @@
 import React from "react";
+import StickyContactForm from "../../../components/stickyForm";
 
 // React 19 supports automatic document-head metadata hoisting.
 // For React 18, move metadata into your existing SEO/head manager.
@@ -22,22 +23,38 @@ const schema = {
 
 const styles = `
 .cm-biogas-installation *{box-sizing:border-box}
-.cm-biogas-installation{margin:0;font:17px/1.75 system-ui,sans-serif;color:#24352e;background:#fff}
-.cm-biogas-installation main,.cm-biogas-installation footer{max-width:1000px;margin:auto;padding:clamp(18px,4vw,48px)}
-.cm-biogas-installation h1{font-size:clamp(30px,5vw,48px);line-height:1.18}
-.cm-biogas-installation h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:2em;color:#164d37}
-.cm-biogas-installation h3{line-height:1.4}
-.cm-biogas-installation a{color:#12613f;overflow-wrap:anywhere}
-.cm-biogas-installation figure{margin:24px 0}
-.cm-biogas-installation svg{width:100%;height:auto;display:block;background:#f0f7f3;border-radius:12px}
-.cm-biogas-installation figcaption{font-size:14px;color:#47594e}
-.cm-biogas-installation .cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
-.cm-biogas-installation .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
-.cm-biogas-installation footer{border-top:1px solid #ccd9d0}
-.cm-biogas-installation nav{display:flex;flex-wrap:wrap;gap:16px}
-.cm-biogas-installation details{border-bottom:1px solid #d8e3dc;padding:14px 0}
-.cm-biogas-installation summary{font-weight:650;cursor:pointer}
-.cm-biogas-installation a:focus-visible,.cm-biogas-installation summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-biogas-installation{margin:0;background:#f5f9fd;color:#24352e;font:17px/1.75 system-ui,sans-serif;width:100%;min-width:0}
+.cm-biogas-installation .cminstall-layout{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,2.5vw,40px) clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(24px,2vw,32px);align-items:start}
+.cm-biogas-installation .cminstall-article{width:100%;min-width:0;max-width:none;overflow-wrap:anywhere}
+.cm-biogas-installation .cminstall-hero{display:block;width:100%;background:linear-gradient(135deg,#071B40,#003d79 55%,#005BB5);color:#fff;border-radius:24px;padding:clamp(24px,3vw,48px);margin:0 0 32px}
+.cm-biogas-installation .cminstall-hero h1{margin:16px 0 20px;font-size:clamp(30px,3.4vw,55px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff}
+.cm-biogas-installation .cminstall-hero p{margin:0 0 14px;color:#fff;line-height:1.65;font-size:clamp(16px,1.2vw,20px)}
+.cm-biogas-installation .cminstall-hero .cminstall-kicker{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.cm-biogas-installation .cminstall-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cm-biogas-installation .cminstall-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:750;line-height:1.5}
+.cm-biogas-installation .cminstall-actions .cminstall-call{background:#80C900;color:#071B40}
+.cm-biogas-installation .cminstall-actions .cminstall-register{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cm-biogas-installation .cminstall-actions .cminstall-register:hover{background:rgba(255,255,255,.1)}
+.cm-biogas-installation .cminstall-body{min-width:0;overflow-wrap:anywhere;padding:0 0 24px}
+.cm-biogas-installation .cminstall-body>section:first-child>h2{margin-top:0}
+.cm-biogas-installation .cminstall-sidebar{position:sticky;top:96px;align-self:start;min-width:0;width:100%;scroll-margin-top:112px}
+@media(max-width:1023px){.cm-biogas-installation .cminstall-layout{grid-template-columns:minmax(0,1fr)}.cm-biogas-installation .cminstall-sidebar{position:static;max-width:390px;margin:0 auto}}
+@media(max-width:640px){.cm-biogas-installation .cminstall-hero{padding:24px 20px;border-radius:20px}.cm-biogas-installation .cminstall-actions a{width:100%}}
+.cm-biogas-installation .cminstall-body h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:2em;color:#164d37}
+.cm-biogas-installation .cminstall-body h3{line-height:1.4}
+.cm-biogas-installation .cminstall-body a{color:#12613f;overflow-wrap:anywhere}
+.cm-biogas-installation .cminstall-body figure{margin:24px 0}
+.cm-biogas-installation .cminstall-body svg{width:100%;height:auto;display:block;background:#f0f7f3;border-radius:12px}
+.cm-biogas-installation .cminstall-body figcaption{font-size:14px;color:#47594e}
+.cm-biogas-installation .cminstall-body .cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
+.cm-biogas-installation .cminstall-body .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+.cm-biogas-installation > footer{border-top:1px solid #ccd9d0}
+.cm-biogas-installation > footer nav{display:flex;flex-wrap:wrap;gap:16px}
+.cm-biogas-installation .cminstall-body details{border-bottom:1px solid #d8e3dc;padding:14px 0}
+.cm-biogas-installation .cminstall-body summary{font-weight:650;cursor:pointer}
+.cm-biogas-installation .cminstall-body a:focus-visible,.cm-biogas-installation .cminstall-body summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-biogas-installation > footer{width:100%;max-width:1440px;margin:auto;padding:clamp(18px,4vw,48px);overflow-wrap:anywhere}
+.cm-biogas-installation > footer a{color:#12613f;overflow-wrap:anywhere}
 `;
 
 export default function CompressedBiogasPlantInstallation() {
@@ -54,9 +71,11 @@ export default function CompressedBiogasPlantInstallation() {
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <style>{styles}</style>
       <div className="cm-biogas-installation">
-      <main>
-      <article>
-      <header><p>Compliance Mate | CBG Engineering &amp; Business Guide</p><h1>What Should I Consider Before Installing a Commercial Biogas Plant?</h1><p>A commercial biogas plant can turn organic waste into valuable renewable fuel. But before you invest in land, order machinery or sign an EPC contract, ask a more important question: will this particular project work commercially at this particular location?</p><p>Whether you are starting a compressed biogas business in India, diversifying from another industry or restarting an idle plant, this guide explains the decisions that protect your investment.</p></header>
+      <div className="cminstall-layout">
+      <article className="cminstall-article">
+      <header className="cminstall-hero" style={{ background: "linear-gradient(135deg, #071B40, #003d79 55%, #005BB5)", color: "#fff" }}><p className="cminstall-kicker">Compliance Mate | CBG Engineering &amp; Business Guide</p><h1 style={{ color: "#fff" }}>What Should I Consider Before Installing a Commercial Biogas Plant?</h1><p>A commercial biogas plant can turn organic waste into valuable renewable fuel. But before you invest in land, order machinery or sign an EPC contract, ask a more important question: will this particular project work commercially at this particular location?</p><p>Whether you are starting a compressed biogas business in India, diversifying from another industry or restarting an idle plant, this guide explains the decisions that protect your investment.</p><div className="cminstall-actions"><a className="cminstall-call" href="tel:+919773870268">Call Compliance Mate</a><a className="cminstall-register" href="#cbg-project-enquiry">Register your project →</a></div>
+      </header>
+      <div className="cminstall-body">
       <section><h2>Eight essential checks before commercial biogas plant installation</h2>
       <figure><svg role="img" aria-labelledby="cm-install-title cm-install-desc" viewBox="0 0 360 330"><title id="cm-install-title">Commercial compressed biogas plant installation feasibility checklist</title><desc id="cm-install-desc">Eight project checks: feedstock, land, technology, capacity, investment, offtake, approvals and commissioning.</desc>{['Feedstock supply','Land and utilities','Technology selection','Capacity and yield','Investment and finance','Gas and digestate sales','Compliance and safety','Commissioning readiness'].map((label,i)=><g key={label}><rect x={12+(i%2)*174} y={12+Math.floor(i/2)*80} width="162" height="64" rx="8" fill="#d7e6dc" stroke="#24573f"/><text x={93+(i%2)*174} y={36+Math.floor(i/2)*80} textAnchor="middle" fontSize="12" fill="#173c2b">{i+1}</text><text x={93+(i%2)*174} y={55+Math.floor(i/2)*80} textAnchor="middle" fontSize="11" fill="#173c2b">{label}</text></g>)}</svg><figcaption>Commercial CBG project feasibility checklist before investment and construction.</figcaption></figure>
 <h3>1. Feedstock: secure the fuel before buying the factory</h3><p>Start with a survey of suppliers, seasonal availability, competing uses, delivered cost and storage losses. Test representative samples for total solids, volatile solids, biochemical methane potential and inhibitory contaminants. Cattle dung, press mud, food waste and Napier grass have different handling and digestion requirements. A low price per tonne does not necessarily mean low cost per kilogram of CBG.</p>
@@ -141,8 +160,10 @@ export default function CompressedBiogasPlantInstallation() {
       <p>We welcome you if you want to do business with us and get in touch with us</p><a className="button" href="https://wa.me/919773870268">Discuss your CBG project on WhatsApp</a>
       <p>+91 97738 70268</p>
       </section>
+      </div>
       </article>
-      </main>
+      <aside id="cbg-project-enquiry" className="cminstall-sidebar w-full min-w-0 self-start"><StickyContactForm sticky={false} /></aside>
+      </div>
       <footer><strong>Compliance Mate</strong>
       <p>Compressed biogas project consultancy and compliance support</p>
       <nav aria-label="Social media and contact"><a href="https://www.compliancemate.co.in/">Website</a><a href="https://wa.me/919773870268">WhatsApp</a><a href="https://www.instagram.com/reel/DhQWhkKqWqL/?utm_source=ig_web_copy_link&amp;fqnt=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">Instagram</a><a href="https://www.facebook.com/reel/3098870080459471">Facebook</a><a href="https://x.com/Compliancemate_/status/2135402725479452987">X</a><a href="https://www.linkedin.com/in/compliance-mate-408449452/">LinkedIn</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541168972256382976/">Latest video on LinkedIn</a>
