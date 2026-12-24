@@ -1,4 +1,5 @@
 import React from "react";
+import StickyContactForm from "../../../components/stickyForm";
 
 // React 19 hoists these metadata elements to the document head.
 // For React 18, integrate blogMetadata with your existing SEO/head manager.
@@ -54,14 +55,29 @@ const faqs = [
 ];
 const styles = `
 .cm-food-yield *{box-sizing:border-box}
-.cm-food-yield{margin:0;background:#fff;color:#24352e;font:17px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}
-.cm-food-yield main,.cm-food-yield footer{width:100%;max-width:1000px;margin:auto;padding:clamp(18px,4vw,48px)}
-.cm-food-yield h1{font-size:clamp(30px,5vw,48px);line-height:1.18;margin:12px 0 24px}
-.cm-food-yield h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:1.75em;color:#164d37}
-.cm-food-yield h3{font-size:clamp(19px,2.3vw,23px);line-height:1.4}
-.cm-food-yield a{color:#12613f;text-underline-offset:3px}
+.cm-food-yield{margin:0;background:#f5f9fd;color:#24352e;font:17px/1.75 system-ui,sans-serif;width:100%;min-width:0}
+.cm-food-yield .cmfy-layout{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,2.5vw,40px) clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(24px,2vw,32px);align-items:start}
+.cm-food-yield .cmfy-article{width:100%;min-width:0;max-width:none;overflow-wrap:anywhere}
+.cm-food-yield .cmfy-hero{display:block;width:100%;background:linear-gradient(135deg,#071B40,#003d79 55%,#005BB5);color:#fff;border-radius:24px;padding:clamp(24px,3vw,48px);margin:0 0 32px}
+.cm-food-yield .cmfy-hero h1{margin:16px 0 20px;font-size:clamp(30px,3.4vw,55px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff}
+.cm-food-yield .cmfy-hero p{margin:0 0 14px;color:#fff;line-height:1.65;font-size:clamp(16px,1.2vw,20px)}
+.cm-food-yield .cmfy-hero .cmfy-kicker{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.cm-food-yield .cmfy-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cm-food-yield .cmfy-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:750;line-height:1.5}
+.cm-food-yield .cmfy-actions .cmfy-call{background:#80C900;color:#071B40}
+.cm-food-yield .cmfy-actions .cmfy-register{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cm-food-yield .cmfy-actions .cmfy-register:hover{background:rgba(255,255,255,.1)}
+.cm-food-yield .cmfy-body{min-width:0;overflow-wrap:anywhere;padding:0 0 24px}
+.cm-food-yield .cmfy-body>section:first-child>h2{margin-top:0}
+.cm-food-yield .cmfy-sidebar{position:sticky;top:96px;align-self:start;min-width:0;width:100%;scroll-margin-top:112px}
+.cm-food-yield > footer{width:100%;max-width:1440px;margin:auto;padding:clamp(18px,4vw,48px);overflow-wrap:anywhere}
+@media(max-width:1023px){.cm-food-yield .cmfy-layout{grid-template-columns:minmax(0,1fr)}.cm-food-yield .cmfy-sidebar{position:static;max-width:390px;margin:0 auto}}
+@media(max-width:640px){.cm-food-yield .cmfy-hero{padding:24px 20px;border-radius:20px}.cm-food-yield .cmfy-actions a{width:100%}}
+.cm-food-yield .cmfy-body h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:1.75em;color:#164d37}
+.cm-food-yield .cmfy-body h3{font-size:clamp(19px,2.3vw,23px);line-height:1.4}
+.cm-food-yield .cmfy-body a,.cm-food-yield > footer a{color:#12613f;text-underline-offset:3px}
 .cm-food-yield a:focus-visible,.cm-food-yield summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
-.cm-food-yield figure{margin:24px 0}
+.cm-food-yield .cmfy-body figure{margin:24px 0}
 .cm-food-yield figcaption,.cm-food-yield .note{font-size:14px;color:#47594e;margin-top:8px}
 .cm-food-yield .yield-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .cm-food-yield .yield-grid div{padding:18px;background:#edf6ef;border:1px solid #c6dfcf;border-radius:10px}
@@ -69,17 +85,17 @@ const styles = `
 .cm-food-yield .answer,.cm-food-yield .cta{background:#eaf5ed;padding:clamp(16px,4vw,30px);border-radius:12px}
 .cm-food-yield .cta h2{margin-top:0}
 .cm-food-yield .table-wrap{overflow-x:auto;max-width:100%;border:1px solid #d6e4d9;border-radius:8px}
-.cm-food-yield table{width:100%;border-collapse:collapse;font-size:15px;min-width:510px}
-.cm-food-yield th,.cm-food-yield td{padding:12px;text-align:left;border-bottom:1px solid #d6e4d9;vertical-align:top}
-.cm-food-yield th{background:#17643d;color:#fff}
-.cm-food-yield tr:last-child td{border-bottom:0}
+.cm-food-yield .cmfy-body table{width:100%;border-collapse:collapse;font-size:15px;min-width:510px}
+.cm-food-yield .cmfy-body th,.cm-food-yield .cmfy-body td{padding:12px;text-align:left;border-bottom:1px solid #d6e4d9;vertical-align:top}
+.cm-food-yield .cmfy-body th{background:#17643d;color:#fff}
+.cm-food-yield .cmfy-body tr:last-child td{border-bottom:0}
 .cm-food-yield .formula{padding:16px;background:#f2f7f3;border-left:4px solid #17643d;border-radius:4px}
-.cm-food-yield details{border-bottom:1px solid #d8e3dc;padding:14px 0}
-.cm-food-yield summary{font-weight:650;cursor:pointer}
-.cm-food-yield .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+.cm-food-yield .cmfy-body details{border-bottom:1px solid #d8e3dc;padding:14px 0}
+.cm-food-yield .cmfy-body summary{font-weight:650;cursor:pointer}
+.cm-food-yield .cmfy-body a.button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
 .cm-food-yield footer{border-top:1px solid #ccd9d0}
-.cm-food-yield nav{display:flex;flex-wrap:wrap;gap:12px 20px}
-.cm-food-yield li+li{margin-top:6px}
+.cm-food-yield > footer nav{display:flex;flex-wrap:wrap;gap:12px 20px}
+.cm-food-yield .cmfy-body li+li{margin-top:6px}
 @media(max-width:480px){.cm-food-yield{font-size:16px}.cm-food-yield .button{width:100%;text-align:center}}
 `;
 export default function BiogasFoodWasteYield() {
@@ -96,14 +112,19 @@ export default function BiogasFoodWasteYield() {
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <style>{styles}</style>
       <div className="cm-food-yield">
-        <main>
-          <article>
-            <header>
-              <p>Compliance Mate | CBG Engineering &amp; Business Guide</p>
-              <h1>{headline}</h1>
+        <div className="cmfy-layout">
+          <article className="cmfy-article">
+            <header className="cmfy-hero" style={{ background: "linear-gradient(135deg, #071B40, #003d79 55%, #005BB5)", color: "#fff" }}>
+              <p className="cmfy-kicker">Compliance Mate | CBG Engineering &amp; Business Guide</p>
+              <h1 style={{ color: "#fff" }}>{headline}</h1>
               <p>Imagine a hotel, restaurant, vegetable market or food processing unit discarding hundreds of kilograms of organic waste every day. Instead of paying only to dispose of it, could that material become a source of renewable fuel? The answer starts with understanding how much useful gas your waste can actually produce.</p>
               <p>For an entrepreneur planning a compressed biogas plant in India, the gas produced per kilogram is not just a technical number. It affects the required feedstock, plant capacity, operating expenses and expected revenue.</p>
+              <div className="cmfy-actions">
+                <a className="cmfy-call" href="tel:+919773870268">Call Compliance Mate</a>
+                <a className="cmfy-register" href="#cbg-project-enquiry">Register your project →</a>
+              </div>
             </header>
+            <div className="cmfy-body">
             <section>
               <h2>How much biogas can 1 kg of food waste produce?</h2>
               <div className="answer">
@@ -221,8 +242,12 @@ export default function BiogasFoodWasteYield() {
               <a className="button" href="https://wa.me/919773870268">Discuss your CBG project on WhatsApp</a>
               <p>+91 97738 70268</p>
             </section>
+            </div>
           </article>
-        </main>
+          <aside id="cbg-project-enquiry" className="cmfy-sidebar w-full min-w-0 self-start">
+            <StickyContactForm sticky={false} />
+          </aside>
+        </div>
         <footer>
           <strong>Compliance Mate</strong>
           <p>Compressed biogas project consultancy, EPC and PMC coordination, and compliance support.</p>

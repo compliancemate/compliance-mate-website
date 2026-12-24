@@ -18,8 +18,8 @@ import TechnologyVendorSelection from '../pages/blogs/biogas/compressed-biogas-t
 import BiogasInletoutletDesign from "../pages/blogs/biogas/compressed-biogas-inlet-outlet.jsx";
 import BiogasPlantWorking from "../pages/blogs/biogas/compressed-biogas-plant-working.jsx";
 import BiogasPlantInstallation from "../pages/blogs/biogas/compressed-biogas-plant-installation.jsx";
-import FoodWasteBiogasPlantOdorLeakage from "../pages/blogs/biogas/compressed-biogas-food-waste-plant-odor-leakage.jsx";
-import BiogasFoodWasteYield from '../../../../../Downloads/compressed-biogas-food-waste-yield.jsx';
+import FoodWasteBiogasPlantOdorLeakage from "../pages/blogs/biogas/compressed-biogas-food-waste-plant-odor-leakage.jsx.jsx";
+import BiogasFoodWasteYield from "../pages/blogs/biogas/compressed-biogas-food-waste-yields.jsx";
 import Biogas500KgKitchenWastePlant from "../pages/blogs/biogas/compressed-biogas-500-kg-kitchen-waste-plant.jsx";
 
 // --------------------------------------------------------------------------------------------------------------------
