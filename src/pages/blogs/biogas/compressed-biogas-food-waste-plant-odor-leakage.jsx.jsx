@@ -1,4 +1,5 @@
 import React from "react";
+import StickyContactForm from "../../../components/stickyForm";
 
 // Standalone JSX blog. React 19 hoists title/meta/link into document.head.
 // On older React versions, use the site's existing head/SEO manager with the exported metadata.
@@ -52,15 +53,30 @@ const faqs = [
 ];
 const styles = `
 .cm-food-waste-blog *{box-sizing:border-box}
-.cm-food-waste-blog{margin:0;background:#fff;color:#24352e;font:17px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}
-.cm-food-waste-blog main,.cm-food-waste-blog footer{width:100%;max-width:1000px;margin:auto;padding:clamp(18px,4vw,48px)}
-.cm-food-waste-blog h1{font-size:clamp(30px,5vw,48px);line-height:1.18;margin:12px 0 24px}
-.cm-food-waste-blog h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:1.8em;color:#164d37}
-.cm-food-waste-blog h3{font-size:clamp(19px,2.3vw,23px);line-height:1.4}
-.cm-food-waste-blog a{color:#12613f;overflow-wrap:anywhere}
+.cm-food-waste-blog{margin:0;background:#f5f9fd;color:#24352e;font:17px/1.75 system-ui,sans-serif;width:100%;min-width:0}
+.cm-food-waste-blog .cmfo-layout{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,2.5vw,40px) clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(24px,2vw,32px);align-items:start}
+.cm-food-waste-blog .cmfo-article{width:100%;min-width:0;max-width:none;overflow-wrap:anywhere}
+.cm-food-waste-blog .cmfo-hero{display:block;width:100%;background:linear-gradient(135deg,#071B40,#003d79 55%,#005BB5);color:#fff;border-radius:24px;padding:clamp(24px,3vw,48px);margin:0 0 32px}
+.cm-food-waste-blog .cmfo-hero h1{margin:16px 0 20px;font-size:clamp(30px,3.4vw,55px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff}
+.cm-food-waste-blog .cmfo-hero p{margin:0 0 14px;color:#fff;line-height:1.65;font-size:clamp(16px,1.2vw,20px)}
+.cm-food-waste-blog .cmfo-hero .cmfo-kicker{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.cm-food-waste-blog .cmfo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cm-food-waste-blog .cmfo-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:750;line-height:1.5}
+.cm-food-waste-blog .cmfo-actions .cmfo-call{background:#80C900;color:#071B40}
+.cm-food-waste-blog .cmfo-actions .cmfo-register{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cm-food-waste-blog .cmfo-actions .cmfo-register:hover{background:rgba(255,255,255,.1)}
+.cm-food-waste-blog .cmfo-body{min-width:0;overflow-wrap:anywhere;padding:0 0 24px}
+.cm-food-waste-blog .cmfo-body>section:first-child>h2{margin-top:0}
+.cm-food-waste-blog .cmfo-sidebar{position:sticky;top:96px;align-self:start;min-width:0;width:100%;scroll-margin-top:112px}
+.cm-food-waste-blog > footer{width:100%;max-width:1440px;margin:auto;padding:clamp(18px,4vw,48px);overflow-wrap:anywhere}
+@media(max-width:1023px){.cm-food-waste-blog .cmfo-layout{grid-template-columns:minmax(0,1fr)}.cm-food-waste-blog .cmfo-sidebar{position:static;max-width:390px;margin:0 auto}}
+@media(max-width:640px){.cm-food-waste-blog .cmfo-hero{padding:24px 20px;border-radius:20px}.cm-food-waste-blog .cmfo-actions a{width:100%}}
+.cm-food-waste-blog .cmfo-body h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:1.8em;color:#164d37}
+.cm-food-waste-blog .cmfo-body h3{font-size:clamp(19px,2.3vw,23px);line-height:1.4}
+.cm-food-waste-blog .cmfo-body a,.cm-food-waste-blog > footer a{color:#12613f;overflow-wrap:anywhere}
 .cm-food-waste-blog a:focus-visible,.cm-food-waste-blog summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
-.cm-food-waste-blog figure{margin:24px 0}
-.cm-food-waste-blog figcaption{font-size:14px;color:#47594e;margin-top:8px}
+.cm-food-waste-blog .cmfo-body figure{margin:24px 0}
+.cm-food-waste-blog .cmfo-body figcaption{font-size:14px;color:#47594e;margin-top:8px}
 .cm-food-waste-blog .cm-process{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;padding:0;margin:0}
 .cm-food-waste-blog .cm-process li{background:#f0f7f3;border:1px solid #c9ded0;border-radius:10px;padding:16px}
 .cm-food-waste-blog .cm-process strong{display:block;color:#164d37}
@@ -68,14 +84,14 @@ const styles = `
 .cm-food-waste-blog .cm-warning p{margin:8px 0}
 .cm-food-waste-blog .cm-cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
 .cm-food-waste-blog .cm-cta h2{margin-top:0}
-.cm-food-waste-blog .cm-button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+.cm-food-waste-blog .cmfo-body a.cm-button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
 .cm-food-waste-blog footer{border-top:1px solid #ccd9d0}
-.cm-food-waste-blog nav{display:flex;flex-wrap:wrap;gap:12px 20px}
-.cm-food-waste-blog details{border-bottom:1px solid #d8e3dc;padding:14px 0}
-.cm-food-waste-blog summary{font-weight:650;cursor:pointer}
-.cm-food-waste-blog li+li{margin-top:6px}
+.cm-food-waste-blog > footer nav{display:flex;flex-wrap:wrap;gap:12px 20px}
+.cm-food-waste-blog .cmfo-body details{border-bottom:1px solid #d8e3dc;padding:14px 0}
+.cm-food-waste-blog .cmfo-body summary{font-weight:650;cursor:pointer}
+.cm-food-waste-blog .cmfo-body li+li{margin-top:6px}
 .cm-food-waste-blog .cm-process li+li{margin-top:0}
-@media(max-width:480px){.cm-food-waste-blog{font-size:16px}.cm-food-waste-blog .cm-button{width:100%;text-align:center}}
+@media(max-width:480px){.cm-food-waste-blog{font-size:16px}.cm-food-waste-blog .cmfo-body a.cm-button{width:100%;text-align:center}}
 `;
 export default function FoodWasteBiogasPlantOdorLeakage() {
   return (
@@ -91,14 +107,19 @@ export default function FoodWasteBiogasPlantOdorLeakage() {
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <style>{styles}</style>
       <div className="cm-food-waste-blog">
-        <main>
-          <article>
-            <header>
-              <p>Compliance Mate | CBG Engineering &amp; Business Guide</p>
-              <h1>{headline}</h1>
+        <div className="cmfo-layout">
+          <article className="cmfo-article">
+            <header className="cmfo-hero" style={{ background: "linear-gradient(135deg, #071B40, #003d79 55%, #005BB5)", color: "#fff" }}>
+              <p className="cmfo-kicker">Compliance Mate | CBG Engineering &amp; Business Guide</p>
+              <h1 style={{ color: "#fff" }}>{headline}</h1>
               <p>Imagine that your food waste biogas plant is ready to generate revenue, but instead of focusing on gas production you are dealing with complaints from neighbours, wet patches around tanks and unexplained gas losses. These problems can affect your relationship with the community, the safety of your workforce and the economics of your project.</p>
               <p>The good news is that many odor and leakage problems can be reduced through the right plant design and disciplined operations. Whether you are installing a new compressed biogas (CBG) plant in India or trying to revive an existing project, plan for odor control and leakage prevention from the beginning rather than treating them as an afterthought.</p>
+              <div className="cmfo-actions">
+                <a className="cmfo-call" href="tel:+919773870268">Call Compliance Mate</a>
+                <a className="cmfo-register" href="#cbg-project-enquiry">Register your project →</a>
+              </div>
             </header>
+            <div className="cmfo-body">
             <section>
               <h2>Why do food waste biogas plants develop odor and leakage issues?</h2>
               <p>Food waste degrades rapidly, particularly in warm conditions. Acids, sulfur compounds and other volatile substances released during decomposition may cause offensive odors. Raw biogas may contain hydrogen sulfide (H2S), while digestate handling can release ammonia and residual gas. Methane itself has no smell, so an odor-free area is not necessarily safe.</p>
@@ -201,8 +222,12 @@ export default function FoodWasteBiogasPlantOdorLeakage() {
               <a className="cm-button" href="https://wa.me/919773870268">Discuss your CBG project on WhatsApp</a>
               <p>+91 97738 70268</p>
             </section>
+            </div>
           </article>
-        </main>
+          <aside id="cbg-project-enquiry" className="cmfo-sidebar w-full min-w-0 self-start">
+            <StickyContactForm sticky={false} />
+          </aside>
+        </div>
         <footer>
           <strong>Compliance Mate</strong>
           <p>Compressed biogas project consultancy, EPC and PMC coordination, and compliance support.</p>
