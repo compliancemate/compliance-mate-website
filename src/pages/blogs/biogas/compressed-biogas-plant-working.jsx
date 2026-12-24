@@ -1,4 +1,5 @@
 import React from "react";
+import StickyContactForm from "../../../components/stickyForm";
 
 // React 19 supports automatic document-head metadata hoisting.
 // For React 18, move metadata into your existing SEO/head manager.
@@ -22,22 +23,38 @@ const schema = {
 
 const styles = `
 .cm-biogas-working *{box-sizing:border-box}
-.cm-biogas-working{margin:0;font:17px/1.75 system-ui,sans-serif;color:#24352e;background:#fff}
-.cm-biogas-working main,.cm-biogas-working footer{max-width:1000px;margin:auto;padding:clamp(18px,4vw,48px)}
-.cm-biogas-working h1{font-size:clamp(30px,5vw,48px);line-height:1.18}
-.cm-biogas-working h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:2em;color:#164d37}
-.cm-biogas-working h3{line-height:1.4}
-.cm-biogas-working a{color:#12613f;overflow-wrap:anywhere}
-.cm-biogas-working figure{margin:24px 0}
-.cm-biogas-working svg{width:100%;height:auto;display:block;background:#f0f7f3;border-radius:12px}
-.cm-biogas-working figcaption{font-size:14px;color:#47594e}
-.cm-biogas-working .cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
-.cm-biogas-working .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
-.cm-biogas-working footer{border-top:1px solid #ccd9d0}
-.cm-biogas-working nav{display:flex;flex-wrap:wrap;gap:16px}
-.cm-biogas-working details{border-bottom:1px solid #d8e3dc;padding:14px 0}
-.cm-biogas-working summary{font-weight:650;cursor:pointer}
-.cm-biogas-working a:focus-visible,.cm-biogas-working summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-biogas-working{margin:0;background:#f5f9fd;color:#24352e;font:17px/1.75 system-ui,sans-serif;width:100%;min-width:0}
+.cm-biogas-working .cmwork-layout{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,2.5vw,40px) clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(24px,2vw,32px);align-items:start}
+.cm-biogas-working .cmwork-article{width:100%;min-width:0;max-width:none;overflow-wrap:anywhere}
+.cm-biogas-working .cmwork-hero{display:block;width:100%;background:linear-gradient(135deg,#071B40,#003d79 55%,#005BB5);color:#fff;border-radius:24px;padding:clamp(24px,3vw,48px);margin:0 0 32px}
+.cm-biogas-working .cmwork-hero h1{margin:16px 0 20px;font-size:clamp(30px,3.4vw,55px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff}
+.cm-biogas-working .cmwork-hero p{margin:0 0 14px;color:#fff;line-height:1.65;font-size:clamp(16px,1.2vw,20px)}
+.cm-biogas-working .cmwork-hero .cmwork-kicker{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.cm-biogas-working .cmwork-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cm-biogas-working .cmwork-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:750;line-height:1.5}
+.cm-biogas-working .cmwork-actions .cmwork-call{background:#80C900;color:#071B40}
+.cm-biogas-working .cmwork-actions .cmwork-register{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cm-biogas-working .cmwork-actions .cmwork-register:hover{background:rgba(255,255,255,.1)}
+.cm-biogas-working .cmwork-body{min-width:0;overflow-wrap:anywhere;padding:0 0 24px}
+.cm-biogas-working .cmwork-body>section:first-child>h2{margin-top:0}
+.cm-biogas-working .cmwork-sidebar{position:sticky;top:96px;align-self:start;min-width:0;width:100%;scroll-margin-top:112px}
+@media(max-width:1023px){.cm-biogas-working .cmwork-layout{grid-template-columns:minmax(0,1fr)}.cm-biogas-working .cmwork-sidebar{position:static;max-width:390px;margin:0 auto}}
+@media(max-width:640px){.cm-biogas-working .cmwork-hero{padding:24px 20px;border-radius:20px}.cm-biogas-working .cmwork-actions a{width:100%}}
+.cm-biogas-working .cmwork-body h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:2em;color:#164d37}
+.cm-biogas-working .cmwork-body h3{line-height:1.4}
+.cm-biogas-working .cmwork-body a{color:#12613f;overflow-wrap:anywhere}
+.cm-biogas-working .cmwork-body figure{margin:24px 0}
+.cm-biogas-working .cmwork-body svg{width:100%;height:auto;display:block;background:#f0f7f3;border-radius:12px}
+.cm-biogas-working .cmwork-body figcaption{font-size:14px;color:#47594e}
+.cm-biogas-working .cmwork-body .cta{background:#eaf5ed;padding:clamp(16px,4vw,32px);border-radius:12px}
+.cm-biogas-working .cmwork-body .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+.cm-biogas-working > footer{border-top:1px solid #ccd9d0}
+.cm-biogas-working > footer nav{display:flex;flex-wrap:wrap;gap:16px}
+.cm-biogas-working .cmwork-body details{border-bottom:1px solid #d8e3dc;padding:14px 0}
+.cm-biogas-working .cmwork-body summary{font-weight:650;cursor:pointer}
+.cm-biogas-working .cmwork-body a:focus-visible,.cm-biogas-working .cmwork-body summary:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-biogas-working > footer{width:100%;max-width:1440px;margin:auto;padding:clamp(18px,4vw,48px);overflow-wrap:anywhere}
+.cm-biogas-working > footer a{color:#12613f;overflow-wrap:anywhere}
 `;
 
 export default function CompressedBiogasPlantWorking() {
@@ -54,14 +71,16 @@ export default function CompressedBiogasPlantWorking() {
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <style>{styles}</style>
       <div className="cm-biogas-working">
-      <main>
-      <article>
-      <header>
-      <p>Compliance Mate | CBG Engineering &amp; Business Guide</p>
-      <h1>How Does a Biogas Plant Work? A Practical Guide to Starting a Compressed Biogas Business in India</h1>
+      <div className="cmwork-layout">
+      <article className="cmwork-article">
+      <header className="cmwork-hero" style={{ background: "linear-gradient(135deg, #071B40, #003d79 55%, #005BB5)", color: "#fff" }}>
+      <p className="cmwork-kicker">Compliance Mate | CBG Engineering &amp; Business Guide</p>
+      <h1 style={{ color: "#fff" }}>How Does a Biogas Plant Work? A Practical Guide to Starting a Compressed Biogas Business in India</h1>
       <p>Imagine turning agricultural waste, cattle dung or press mud into a fuel that can be sold to customers. That is the opportunity behind compressed biogas (CBG). But a successful plant is much more than a digester and a gas compressor. Every stage, from buying feedstock to selling gas, affects your investment and operating costs.</p>
       <p>Whether you are an entrepreneur entering renewable energy or an industrial business owner looking to diversify, this guide explains how a biogas plant works, where projects go wrong and what to consider before investing.</p>
+      <div className="cmwork-actions"><a className="cmwork-call" href="tel:+919773870268">Call Compliance Mate</a><a className="cmwork-register" href="#cbg-project-enquiry">Register your project →</a></div>
       </header>
+      <div className="cmwork-body">
       <section>
       <h2>How does a biogas plant work, step by step?</h2>
       <p>A biogas plant uses microorganisms to break down biodegradable organic material in the absence of oxygen. This process, called anaerobic digestion, produces methane-rich biogas and a residual material called digestate. A compressed biogas plant adds gas purification, drying and compression to produce a marketable fuel meeting applicable specifications.</p>
@@ -154,8 +173,10 @@ export default function CompressedBiogasPlantWorking() {
       <p>We welcome you if you want to do business with us and get in touch with us</p><a className="button" href="https://wa.me/919773870268">Discuss your CBG project on WhatsApp</a>
       <p>+91 97738 70268</p>
       </section>
+      </div>
       </article>
-      </main>
+      <aside id="cbg-project-enquiry" className="cmwork-sidebar w-full min-w-0 self-start"><StickyContactForm sticky={false} /></aside>
+      </div>
       <footer><strong>Compliance Mate</strong>
       <p>Compressed biogas project consultancy and compliance support</p>
       <nav aria-label="Social media and contact"><a href="https://www.compliancemate.co.in/">Website</a><a href="https://wa.me/919773870268">WhatsApp</a><a href="https://www.instagram.com/reel/DhQWhkKqWqL/?utm_source=ig_web_copy_link&amp;fqnt=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">Instagram</a><a href="https://www.facebook.com/reel/3098870080459471">Facebook</a><a href="https://x.com/Compliancemate_/status/2135402725479452987">X</a><a href="https://www.linkedin.com/in/compliance-mate-408449452/">LinkedIn</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541168972256382976/">Latest video on LinkedIn</a>
