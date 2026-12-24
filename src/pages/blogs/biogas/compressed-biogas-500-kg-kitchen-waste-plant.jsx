@@ -57,35 +57,49 @@ const faqs = [
 ];
 const styles = `
 .cm-kitchen500 *{box-sizing:border-box}
-.cm-kitchen500{margin:0;background:#fff;color:#24352e;font:17px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}
-.cm-kitchen500 main,.cm-kitchen500 footer{width:100%;max-width:1000px;margin:auto;padding:clamp(18px,4vw,48px)}
-.cm-kitchen500 h1{font-size:clamp(30px,5vw,48px);line-height:1.18;margin:12px 0 24px}
-.cm-kitchen500 h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:1.75em;color:#164d37}
-.cm-kitchen500 h3{font-size:clamp(19px,2.3vw,23px);line-height:1.4}
-.cm-kitchen500 a{color:#12613f;text-underline-offset:3px}
-.cm-kitchen500 a:focus-visible,.cm-kitchen500 summary:focus-visible,.cm-kitchen500 .table-wrap:focus-visible{outline:3px solid #167449;outline-offset:4px}
-.cm-kitchen500 figure{margin:24px 0}
-.cm-kitchen500 figcaption,.cm-kitchen500 .note{font-size:14px;color:#47594e}
-.cm-kitchen500 .stats,.cm-kitchen500 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:0}
-.cm-kitchen500 .stats div,.cm-kitchen500 .flow li{padding:16px;background:#edf6ef;border:1px solid #c6dfcf;border-radius:10px}
-.cm-kitchen500 .flow{list-style:none}
-.cm-kitchen500 .flow strong{display:block;color:#164d37}
-.cm-kitchen500 .stats strong{display:block;color:#164d37;font-size:clamp(25px,4vw,35px);line-height:1.25}
-.cm-kitchen500 .answer,.cm-kitchen500 .cta{background:#eaf5ed;padding:clamp(16px,4vw,30px);border-radius:12px}
-.cm-kitchen500 .cta h2{margin-top:0}
-.cm-kitchen500 .table-wrap{overflow-x:auto;max-width:100%;border:1px solid #d6e4d9;border-radius:8px}
-.cm-kitchen500 table{width:100%;border-collapse:collapse;font-size:15px;min-width:550px}
-.cm-kitchen500 th,.cm-kitchen500 td{padding:12px;text-align:left;border-bottom:1px solid #d6e4d9;vertical-align:top}
-.cm-kitchen500 thead th{background:#17643d;color:#fff}
-.cm-kitchen500 tbody th{background:#edf6ef;color:#24352e}
-.cm-kitchen500 .warning{background:#fff4dc;border-left:4px solid #b57925;border-radius:4px;padding:16px 20px}
-.cm-kitchen500 details{border-bottom:1px solid #d8e3dc;padding:14px 0}
-.cm-kitchen500 summary{font-weight:650;cursor:pointer}
-.cm-kitchen500 .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
-.cm-kitchen500 footer{border-top:1px solid #ccd9d0}
-.cm-kitchen500 nav{display:flex;flex-wrap:wrap;gap:12px 20px}
-.cm-kitchen500 li+li{margin-top:6px}.cm-kitchen500 .flow li+li{margin:0}
-@media(max-width:480px){.cm-kitchen500{font-size:16px}.cm-kitchen500 .button{width:100%;text-align:center}}
+.cm-kitchen500{margin:0;background:#f5f9fd;color:#24352e;font:17px/1.75 system-ui,sans-serif;width:100%;min-width:0}
+.cm-kitchen500 .cmk-layout{width:100%;max-width:1440px;margin:auto;padding:clamp(16px,2.5vw,40px) clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(24px,2vw,32px);align-items:start}
+.cm-kitchen500 .cmk-article{width:100%;min-width:0;max-width:none;overflow-wrap:anywhere}
+.cm-kitchen500 .cmk-hero{display:block;width:100%;background:linear-gradient(135deg,#071B40,#003d79 55%,#005BB5);color:#fff;border-radius:24px;padding:clamp(24px,3vw,48px);margin:0 0 32px}
+.cm-kitchen500 .cmk-hero h1{margin:16px 0 20px;font-size:clamp(30px,3.4vw,55px);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff}
+.cm-kitchen500 .cmk-hero p{margin:0 0 14px;color:#fff;line-height:1.65;font-size:clamp(16px,1.2vw,20px)}
+.cm-kitchen500 .cmk-hero .cmk-kicker{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.cm-kitchen500 .cmk-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cm-kitchen500 .cmk-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:750;line-height:1.5}
+.cm-kitchen500 .cmk-actions .cmk-call{background:#80C900;color:#071B40}
+.cm-kitchen500 .cmk-actions .cmk-register{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cm-kitchen500 .cmk-actions .cmk-register:hover{background:rgba(255,255,255,.1)}
+.cm-kitchen500 .cmk-body{min-width:0;overflow-wrap:anywhere;padding:0 0 24px}
+.cm-kitchen500 .cmk-body>section:first-child>h2{margin-top:0}
+.cm-kitchen500 .cmk-sidebar{position:sticky;top:96px;align-self:start;min-width:0;width:100%;scroll-margin-top:112px}
+@media(max-width:1023px){.cm-kitchen500 .cmk-layout{grid-template-columns:minmax(0,1fr)}.cm-kitchen500 .cmk-sidebar{position:static;max-width:390px;margin:0 auto}}
+@media(max-width:640px){.cm-kitchen500 .cmk-hero{padding:24px 20px;border-radius:20px}.cm-kitchen500 .cmk-actions a{width:100%}}
+.cm-kitchen500 .cmk-body h2{font-size:clamp(23px,3vw,31px);line-height:1.3;margin-top:1.75em;color:#164d37}
+.cm-kitchen500 .cmk-body h3{font-size:clamp(19px,2.3vw,23px);line-height:1.4}
+.cm-kitchen500 .cmk-body a{color:#12613f;text-underline-offset:3px}
+.cm-kitchen500 .cmk-body a:focus-visible,.cm-kitchen500 .cmk-body summary:focus-visible,.cm-kitchen500 .cmk-body .table-wrap:focus-visible{outline:3px solid #167449;outline-offset:4px}
+.cm-kitchen500 .cmk-body figure{margin:24px 0}
+.cm-kitchen500 .cmk-body figcaption,.cm-kitchen500 .cmk-body .note{font-size:14px;color:#47594e}
+.cm-kitchen500 .cmk-body .stats,.cm-kitchen500 .cmk-body .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;padding:0}
+.cm-kitchen500 .cmk-body .stats div,.cm-kitchen500 .cmk-body .flow li{padding:16px;background:#edf6ef;border:1px solid #c6dfcf;border-radius:10px}
+.cm-kitchen500 .cmk-body .flow{list-style:none}
+.cm-kitchen500 .cmk-body .flow strong{display:block;color:#164d37}
+.cm-kitchen500 .cmk-body .stats strong{display:block;color:#164d37;font-size:clamp(25px,4vw,35px);line-height:1.25}
+.cm-kitchen500 .cmk-body .answer,.cm-kitchen500 .cmk-body .cta{background:#eaf5ed;padding:clamp(16px,4vw,30px);border-radius:12px}
+.cm-kitchen500 .cmk-body .cta h2{margin-top:0}
+.cm-kitchen500 .cmk-body .table-wrap{overflow-x:auto;max-width:100%;border:1px solid #d6e4d9;border-radius:8px}
+.cm-kitchen500 .cmk-body table{width:100%;border-collapse:collapse;font-size:15px;min-width:550px}
+.cm-kitchen500 .cmk-body th,.cm-kitchen500 .cmk-body td{padding:12px;text-align:left;border-bottom:1px solid #d6e4d9;vertical-align:top}
+.cm-kitchen500 .cmk-body thead th{background:#17643d;color:#fff}
+.cm-kitchen500 .cmk-body tbody th{background:#edf6ef;color:#24352e}
+.cm-kitchen500 .cmk-body .warning{background:#fff4dc;border-left:4px solid #b57925;border-radius:4px;padding:16px 20px}
+.cm-kitchen500 .cmk-body details{border-bottom:1px solid #d8e3dc;padding:14px 0}
+.cm-kitchen500 .cmk-body summary{font-weight:650;cursor:pointer}
+.cm-kitchen500 .cmk-body .button{display:inline-block;background:#17643d;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+.cm-kitchen500 .cmk-body footer{border-top:1px solid #ccd9d0}
+.cm-kitchen500 .cmk-body nav{display:flex;flex-wrap:wrap;gap:12px 20px}
+.cm-kitchen500 .cmk-body li+li{margin-top:6px}.cm-kitchen500 .cmk-body .flow li+li{margin:0}
+@media(max-width:480px){.cm-kitchen500{font-size:16px}.cm-kitchen500 .cmk-body .button{width:100%;text-align:center}}
 `;
 export default function Biogas500KgKitchenWastePlant() {
   return (
@@ -101,14 +115,19 @@ export default function Biogas500KgKitchenWastePlant() {
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <style>{styles}</style>
       <div className="cm-kitchen500">
-        <main>
-          <article>
-            <header>
-              <p>Compliance Mate | Biogas Engineering &amp; Business Guide</p>
-              <h1>{headline}</h1>
+        <div className="cmk-layout">
+          <article className="cmk-article">
+            <header className="cmk-hero" style={{ background: "linear-gradient(135deg, #071B40, #003d79 55%, #005BB5)", color: "#fff" }}>
+              <p className="cmk-kicker">Compliance Mate | Biogas Engineering &amp; Business Guide</p>
+              <h1 style={{ color: "#fff" }}>{headline}</h1>
               <p>If a hotel, hostel, industrial canteen or institution generates hundreds of kilograms of kitchen waste every day, disposal can become a recurring operational headache. A properly planned biogas plant offers a way to turn suitable organic waste into useful fuel while improving waste management.</p>
               <p>But what does a 500 kg capacity plant actually require? How much gas can it produce, which equipment is necessary, and can it serve a commercial kitchen? This guide explains the decisions involved in establishing a decentralised biogas facility in India, from initial site assessment to safe operation.</p>
+              <div className="cmk-actions">
+                <a className="cmk-call" href="tel:+919773870268">Call Compliance Mate</a>
+                <a className="cmk-register" href="#cbg-project-enquiry">Register your project →</a>
+              </div>
             </header>
+            <div className="cmk-body">
             <section>
               <h2>What is a 500 kg kitchen waste biogas plant?</h2>
               <p>In this guide, 500 kg means the daily input of prepared biodegradable kitchen waste, equivalent to 0.5 tonnes per day. It does not mean 500 kg of biogas or compressed biogas output. Confirm whether vendor capacity is defined as incoming mixed waste or prepared organic feedstock, because rejects and moisture can change the usable quantity.</p>
@@ -246,13 +265,12 @@ export default function Biogas500KgKitchenWastePlant() {
                 </nav>
               </footer>
             </section>
+            </div>
           </article>
-          {/* ── STICKY SIDEBAR ── */}
-
-        </main>
-        <aside className="w-full min-w-0 self-start xl:sticky xl:top-24">
-          <StickyContactForm />
-        </aside>
+          <aside id="cbg-project-enquiry" className="cmk-sidebar w-full min-w-0 self-start">
+            <StickyContactForm sticky={false} />
+          </aside>
+        </div>
 
       </div>
     </>
